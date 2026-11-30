@@ -69,7 +69,8 @@
           "back": "assets/products/mangrove-jack-tee-white-back.jpg"
         }
       ],
-      "fabric": "Reg Fit Tee, 100% cotton 195gsm"
+      "fabric": "Reg Fit Tee, 100% cotton 195gsm",
+      "price": 54.99
     },
     {
       "id": "broadwater-cord-short-beige",
