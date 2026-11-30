@@ -263,8 +263,8 @@
       <a class="pimg" href="product.html#${l.items[0][0]}"><img src="${l.img}" alt="Model wearing ${esc(l.items.map(([pid]) => (PRODUCTS.find((x) => x.id === pid) || {}).name).join(' and '))}" loading="lazy">${(() => { const p = PRODUCTS.find((x) => x.id === l.items[0][0]); const c = p && (p.colours.find((x) => x.name === l.items[0][1]) || p.colours[0]); return c && opts.flat !== false ? `<img class="alt alt-flat" src="${c.front}" alt="" loading="lazy">` : ''; })()}</a>
       <figcaption><span class="small">Wearing</span> ${wearing(l)}</figcaption>
     </figure>`;
-  const CATS = { tees: 'T-shirts', shorts: 'Shorts', headwear: 'Headwear' };
-  const CAT_LONG = { tees: 'T-shirts', shorts: 'Shorts', headwear: 'Headwear' };
+  const CATS = { tees: 'T-shirts', shorts: 'Shorts', headwear: 'Headwear', fishing: 'Fishing shirts' };
+  const CAT_LONG = { tees: 'T-shirts', shorts: 'Shorts', headwear: 'Headwear', fishing: 'Fishing shirts' };
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + n.toFixed(2);
   const priceText = (p) => p.price ? money(p.price) : '[$PRICE]';
@@ -290,8 +290,8 @@
     if (next && t) { t.outerHTML = tile(next); const nt = document.querySelector(`.ptile[data-id="${next.id}"] .swatch[data-to="${next.id}"]`); if (nt) nt.focus(); }
   });
   const count = (c) => PRODUCTS.filter((p) => p.cat === c).length;
-  const indexList = (closeAttr) => ['tees', 'shorts', 'headwear'].map((c) =>
-    `<a href="shop.html#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c)}</small><span aria-hidden="true">↗</span></a>`).join('');
+  const indexList = (closeAttr) => ['tees', 'shorts', 'headwear', 'fishing'].map((c) =>
+    `<a href="shop.html#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c) || 'Soon'}</small><span aria-hidden="true">↗</span></a>`).join('');
   window.MJ = { PRODUCTS, CATS, CAT_LONG, esc, tile, indexList, money, priceText, LOOKS, looksFor, lookTile, siblings, SWATCH };
 
   const header = `
@@ -386,7 +386,7 @@
   sBtns.forEach((b) => b.addEventListener('click', () => setSearch(!s.classList.contains('open'))));
   q.addEventListener('input', () => {
     const v = q.value.trim().toLowerCase();
-    const SYN = { tees: 'tee t-shirt tshirt shirt', shorts: 'short', headwear: 'cap hat' };
+    const SYN = { tees: 'tee t-shirt tshirt shirt', shorts: 'short', headwear: 'cap hat', fishing: 'fishing shirt long sleeve' };
     const stem = v.replace(/s$/, '');
     const hits = v ? PRODUCTS.filter((p) => (p.name + ' ' + CATS[p.cat] + ' ' + SYN[p.cat] + ' ' + p.colours.map((x) => x.name).join(' ')).toLowerCase().includes(stem)) : [];
     sr.innerHTML = v ? (hits.length ? hits.map((p) => `<a href="product.html#${p.id}"><span>${esc(p.name)}</span><span class="small">${esc(CATS[p.cat])} · ${esc(p.colours.map((x) => x.name).join(', '))}</span></a>`).join('') : '<p class="small" style="padding:12px 0">No matches yet. Try tee, short or cap.</p>') : '';
