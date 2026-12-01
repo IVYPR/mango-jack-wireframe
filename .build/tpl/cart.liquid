@@ -1,0 +1,15 @@
+<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:820px">
+  <span class="label">Your bag</span><h1 class="h2" style="margin-bottom:28px">Bag</h1>
+  {%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post">
+    {%- for item in cart.items -%}
+    <div class="line-item" style="margin-bottom:18px"><a href="{{ item.url }}" class="pimg"><img src="{{ item.image | image_url: width: 300 }}" alt=""></a>
+      <div><div>{{ item.product.title }}</div><div class="small" style="margin-top:4px">{{ item.variant.title }}</div><div style="margin-top:4px">{{ item.final_line_price | money }}</div>
+      <div class="field" style="margin-top:8px;max-width:120px"><label for="q{{ forloop.index }}">Quantity</label><input id="q{{ forloop.index }}" type="number" min="0" name="updates[]" value="{{ item.quantity }}"></div></div></div>
+    {%- endfor -%}
+    <p style="margin:24px 0">Subtotal {{ cart.total_price | money_with_currency }}</p>
+    <button class="btn" type="submit" name="update">Update bag</button>
+    <button class="btn" type="submit" name="checkout">Checkout <span aria-hidden="true">→</span></button>
+  </form>
+  {%- else -%}<p class="copy">Your bag is empty. <a class="textlink" href="/collections/all">Shop the launch collection</a></p>{%- endif -%}
+</div></main>

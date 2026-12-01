@@ -1,0 +1,177 @@
+{%- assign mj_hero = true -%}
+<main id="main">
+  <section class="media shade hero" aria-label="Summer 26 campaign">
+    <img class="bg" src="{{ 'hero.jpg' | asset_url }}" alt="A father and child rigging their fishing line on the beach." fetchpriority="high">
+    <div class="caption">
+      <div><span class="label">The launch collection</span><h1>A life well fished.</h1></div>
+      <a class="lightlink" href="#collection">Shop the launch collection <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="wrap below-fold" aria-labelledby="new-title" style="position:relative">
+    <div class="row-hd">
+      <h2 class="sr" id="new-title">New in</h2>
+      <div class="qtabs" role="group" aria-label="Filter new arrivals" id="qtabs">
+        <button type="button" data-c="tees" aria-pressed="false">T-shirts</button>
+        <button type="button" data-c="shorts" aria-pressed="false">Shorts</button>
+        <button type="button" data-c="headwear" aria-pressed="false">Headwear</button>
+        <button type="button" data-c="fishing" aria-pressed="false">Fishing shirts</button>
+        <button type="button" data-c="all" aria-pressed="true">New in</button>
+      </div>
+      <a class="textlink" href="/collections/all" id="newAll">Shop all <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="pgrid" id="newIn"></div>
+  </section>
+
+  <section id="collection" class="collection" aria-labelledby="collection-title" style="position:relative">
+    <div class="photo"><img src="{{ 'kids-beach.jpg' | asset_url }}" alt="Four kids on the beach in Mango Jack tees." loading="lazy"></div>
+    <div class="side">
+      <span class="label">Summer 26</span>
+      <h2 class="h2" id="collection-title">The launch collection</h2>
+      <nav class="index" aria-label="Shop the launch categories" id="homeIndex"></nav>
+      <a class="textlink" href="/collections/all">Shop all <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+
+  <section class="wrap" aria-labelledby="looks-title" style="position:relative;padding-top:clamp(50px,7vw,105px);padding-bottom:clamp(50px,7vw,105px)">
+    <div class="row-hd">
+      <div><span class="label">On the water</span><h2 class="h2" id="looks-title">Shop the look</h2></div>
+      <a class="textlink" href="/collections/all">Shop all <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="looks" id="homeLooks"></div>
+  </section>
+
+  <section class="media shade film" aria-labelledby="film-title">
+    <video class="bg" id="film-player" src="https://mango-jack-staging-site.netlify.app/assets/film/mango-jack-film.mp4" poster="{{ 'film-poster.jpg' | asset_url }}" autoplay muted loop playsinline preload="metadata" aria-label="Mango Jack campaign film"></video>
+    <button class="lightlink sound" type="button" id="soundBtn" aria-pressed="false">Sound on <span aria-hidden="true">♪</span></button>
+    <div class="caption">
+      <div><span class="label">The campaign film</span><h2 id="film-title">Worn in but<br>never worn out.</h2></div>
+      <button class="lightlink" type="button" id="pauseBtn">Pause <span aria-hidden="true">❚❚</span></button>
+    </div>
+  </section>
+
+  <section class="outfits" aria-labelledby="outfit-title">
+    <div class="outfit-head">
+      <div>
+        <span class="label">Mix and match</span>
+        <h2 class="h2" id="outfit-title">The MJ Launch Collection</h2>
+      </div>
+      <div class="outfit-intro">
+        <button class="refresh" type="button" id="outfitRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Refresh the look</button>
+      </div>
+    </div>
+    <div class="outfit">
+      <div class="board-wrap">
+        <div class="board" id="outfitBoard" aria-hidden="true"></div>
+      </div>
+      <div class="buy" id="outfitBuy">
+        <ul class="outfit-list" id="outfitList"></ul>
+        <div class="outfit-total"><span class="opt-label">Total</span><span id="outfitTotal"></span></div>
+        <button class="btn" type="button" id="outfitAdd">Add all to bag <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+{
+  const { PRODUCTS, tile, indexList } = MJ;
+  document.getElementById('homeIndex').innerHTML = indexList('');
+  const pick = ['mangrove-jack-tee', 'broadwater-cord-short-navy', 'dad-cap-beige', 'sand-whiting-tee'];
+  const showNew = (c) => {
+    const list = c === 'all' ? pick.map((id) => PRODUCTS.find((p) => p.id === id)) : PRODUCTS.filter((p) => p.cat === c).slice(0, 4);
+    document.getElementById('newIn').innerHTML = list.length ? list.map(tile).join('') : `
+      <div class="ptile soon"><div class="pimg"><img src="${MJ_A}boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div>
+        <div class="pmeta"><span class="pname">Fishing shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
+    document.getElementById('newAll').href = c === 'all' || !list.length ? '/collections/all' : '/collections/all#' + c;
+    document.querySelectorAll('#qtabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === c));
+  };
+  document.getElementById('qtabs').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) showNew(b.dataset.c); });
+  showNew('all');
+  // Launch collection looks: flatlay outfits, each piece swappable by colour and size
+  const OUTFITS = [
+    { name: 'Look one', items: ['sand-whiting-tee', 'broadwater-cord-short-navy', 'dad-cap-beige'] },
+    { name: 'Look two', items: ['mangrove-jack-tee', 'broadwater-cord-short-salmon', 'dad-cap-navy'] },
+    { name: 'Look three', items: ['murray-cod-fresh-tee', 'broadwater-cord-short-navy', 'dad-cap-sky-blue'] }
+  ];
+  const SIZE_LIST = { tees: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], shorts: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], headwear: ['One size'], fishing: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] };
+  const byId = (id) => PRODUCTS.find((p) => p.id === id);
+  let oi = 0, cur = [], sizes = [];
+  const sizeOpts = (p) => {
+    const st = (p.stock && p.stock[p.colours[0].name]) || {};
+    return (p.sizes || SIZE_LIST[p.cat]).map((x) => ({ x, oos: st[x] === false }));
+  };
+  const pickSize = (p, prev) => {
+    const o = sizeOpts(p).filter((z) => !z.oos).map((z) => z.x);
+    return o.includes(prev) ? prev : (o.includes('M') ? 'M' : (o[0] || ''));
+  };
+  const drawOutfit = () => {
+    const [tee, short, cap] = cur.map(byId);
+    document.getElementById('outfitBoard').innerHTML =
+      `<img class="b-tee" src="${tee.colours[0].front}" alt=""><img class="b-short" src="${short.colours[0].front}" alt=""><img class="b-cap" src="${cap.colours[0].front}" alt="">`;
+    document.getElementById('outfitList').innerHTML = cur.map((id, i) => {
+      const p = byId(id); const c = p.colours[0].name; const isTee = p.cat === 'tees'; const sib = isTee ? PRODUCTS.filter((x) => x.cat === 'tees') : MJ.siblings(p);
+      const opts = sizeOpts(p); const allOut = opts.every((z) => z.oos);
+      return `<li class="o-row">
+        <a class="o-thumb pimg" href="${MJ.purl(p.id)}"><img src="${p.colours[0].front}" alt=""></a>
+        <div class="o-info">
+          <a class="o-name" href="${MJ.purl(p.id)}">${MJ.esc(p.name)}</a>
+          <span class="o-col">${MJ.esc(c)}</span>
+          ${sib.length > 1 ? `<div class="o-sw" role="group" aria-label="${isTee ? 'Tee' : 'Colour'}">${sib.map((s) => `<button type="button" class="swatch${isTee ? ' tee' : ''}" data-row="${i}" data-to="${s.id}" aria-pressed="${s.id === p.id}" aria-label="${MJ.esc(isTee ? s.name : s.colours[0].name)}" title="${MJ.esc(isTee ? s.name : s.colours[0].name)}" style="--sw:${isTee ? 'transparent' : (MJ.SWATCH[s.colours[0].name] || '#ccc')}">${isTee ? `<span style="background-image:url('${s.colours[0].front}')"></span>` : ''}</button>`).join('')}</div>` : ''}
+        </div>
+        <div class="o-side">
+          <span class="o-price">${MJ.priceText(p)}</span>
+          ${allOut ? '<span class="o-oos">Sold out</span>' : opts.length > 1 ? `<select data-size-row="${i}" aria-label="Size for ${MJ.esc(p.name)}">${opts.map((z) => `<option${z.oos ? ' disabled' : ''}${z.x === sizes[i] ? ' selected' : ''}>${z.x}${z.oos ? ' (sold out)' : ''}</option>`).join('')}</select>` : '<span class="o-one">One size</span>'}
+        </div>
+      </li>`;
+    }).join('');
+    const ps = cur.map(byId); const priced = ps.filter((p) => typeof p.price === 'number');
+    const tot = priced.reduce((t, p) => t + p.price, 0);
+    document.getElementById('outfitTotal').textContent = priced.length === ps.length ? MJ.money(tot) + ' AUD' : MJ.money(tot) + ' + [$PRICE]';
+    const btn = document.getElementById('outfitAdd'); btn.firstChild.textContent = 'Add all to bag ';
+  };
+  const loadOutfit = (i) => { oi = i; cur = OUTFITS[i].items.slice(); sizes = cur.map((id) => pickSize(byId(id), 'M')); drawOutfit(); };
+  const refreshBtn = document.getElementById('outfitRefresh'), board = document.getElementById('outfitBoard');
+  refreshBtn.addEventListener('click', () => {
+    refreshBtn.classList.remove('spin'); void refreshBtn.offsetWidth; refreshBtn.classList.add('spin');
+    board.classList.add('fade');
+    setTimeout(() => { loadOutfit((oi + 1) % OUTFITS.length); board.classList.remove('fade'); }, 220);
+  });
+  document.getElementById('outfitList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-to]'); if (!b) return;
+    const i = +b.dataset.row; cur[i] = b.dataset.to; sizes[i] = pickSize(byId(cur[i]), sizes[i]); drawOutfit();
+  });
+  document.getElementById('outfitList').addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-size-row]'); if (sel) sizes[+sel.dataset.sizeRow] = sel.value;
+  });
+  document.getElementById('outfitAdd').addEventListener('click', () => {
+    let added = 0;
+    cur.forEach((id, i) => { const p = byId(id); if (sizes[i]) { MJ.addToBag(id, p.colours[0].name, sizes[i]); added++; } });
+    if (added < cur.length) document.getElementById('outfitAdd').firstChild.textContent = `Added ${added} of ${cur.length}, the rest are sold out `;
+  });
+  loadOutfit(0);
+
+  // Shop the look
+  const HOME_LOOKS = ['fish-tees-line', 'mangrove-salmon-cord', 'dad-cap-beige-car', 'beige-cord-detail-riverbank'];
+  document.getElementById('homeLooks').innerHTML = HOME_LOOKS.map((k) => MJ.LOOKS.find((l) => l.img.endsWith('/' + k + '.jpg'))).filter(Boolean).map(MJ.lookTile).join('');
+
+  // Film: muted loop by default, sound and pause on request
+  const player = document.getElementById('film-player');
+  const soundBtn = document.getElementById('soundBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { player.removeAttribute('autoplay'); player.pause(); pauseBtn.firstChild.textContent = 'Play '; }
+  soundBtn.addEventListener('click', () => {
+    player.muted = !player.muted;
+    if (!player.muted) { player.currentTime = 0; player.play().catch(() => {}); pauseBtn.firstChild.textContent = 'Pause '; }
+    soundBtn.firstChild.textContent = player.muted ? 'Sound on ' : 'Sound off ';
+    soundBtn.setAttribute('aria-pressed', !player.muted);
+  });
+  pauseBtn.addEventListener('click', () => {
+    if (player.paused) { player.play().catch(() => {}); pauseBtn.firstChild.textContent = 'Pause '; }
+    else { player.pause(); pauseBtn.firstChild.textContent = 'Play '; }
+  });
+}
+
+});
+</script>

@@ -1,0 +1,13 @@
+<main id="main"><div class="wrap pdp-page" style="position:relative">
+  <div class="gallery">{%- for img in product.images -%}<div class="pimg"><img src="{{ img | image_url: width: 1200 }}" alt="{{ img.alt | default: product.title | escape }}" loading="lazy"></div>{%- endfor -%}</div>
+  <div class="pinfo">
+    <nav class="small crumbs" aria-label="Breadcrumb"><a href="/collections/all">Shop</a></nav>
+    <h1>{{ product.title }}</h1>
+    <div>{{ product.price | money }} AUD</div>
+    <div class="copy">{{ product.description }}</div>
+    {%- form 'product', product -%}
+      <div class="field"><label for="v">Option</label><select id="v" name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} · Sold out{% endunless %}</option>{%- endfor -%}</select></div>
+      <button class="btn" type="submit"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %} <span aria-hidden="true">→</span></button>
+    {%- endform -%}
+  </div>
+</div></main>

@@ -1,0 +1,81 @@
+{%- liquid
+  case collection.handle
+    when 'fishing-shirts', 'mens-fishing-shirts' 
+      assign mj_cat = 'fishing'
+    when 'shirts', 'mens-t-shirts', 'womens-tees'
+      assign mj_cat = 'tees'
+    when 'shorts', 'mens-shorts'
+      assign mj_cat = 'shorts'
+    when 'headwear'
+      assign mj_cat = 'headwear'
+  endcase
+-%}
+<script>window.MJ_CAT = {{ mj_cat | json }};</script>
+{%- assign mj_hero = true -%}
+<main id="main">
+  <section class="media shade cat-band" aria-label="Collection">
+    <img class="bg" id="bandImg" src="{{ 'kids-beach.jpg' | asset_url }}" alt="">
+    <div class="caption">
+      <div><span class="label" id="bandLabel">The launch collection</span><h1 id="shopTitle">Shop all</h1></div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom:clamp(60px,8vw,110px)">
+    <nav class="tabs" aria-label="Categories" id="tabs">
+      <a href="/collections/all#all" data-c="all">All</a>
+      <a href="/collections/all#tees" data-c="tees">T-shirts</a>
+      <a href="/collections/all#shorts" data-c="shorts">Shorts</a>
+      <a href="/collections/all#headwear" data-c="headwear">Headwear</a>
+      <a href="/collections/all#fishing" data-c="fishing">Fishing shirts</a>
+    </nav>
+    <div class="shop-bar">
+      <span class="small" id="count" aria-live="polite"></span>
+      <label><span class="sr">Sort by</span>
+        <select id="sort">
+          <option value="feat">Featured</option>
+          <option value="az">Name A to Z</option>
+          <option value="za">Name Z to A</option>
+        </select>
+      </label>
+    </div>
+    <div class="pgrid" id="grid"></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+{
+  const { PRODUCTS, CATS, CAT_LONG, tile } = MJ;
+  const BAND = {
+    all: ['The launch collection', (MJ_A+'kids-beach.jpg'), '50% 40%'],
+    tees: ['Fish species tees', (MJ_A+'fish-tees-line.jpg'), '50% 45%'],
+    shorts: ['Saltwater to sofa', (MJ_A+'shorts-banner.jpg'), '35% 40%'],
+    headwear: ['Sun on, glare off', (MJ_A+'boat-shirt.jpg'), '50% 40%'],
+    fishing: ['Built for long days on the water', (MJ_A+'fishing-banner.jpg'), '45% 42%']
+  };
+  const grid = document.getElementById('grid');
+  const sortSel = document.getElementById('sort');
+  const render = () => {
+    const h = location.hash.slice(1) || window.MJ_CAT || '';
+    const cat = CATS[h] ? h : 'all';
+    let list = cat === 'all' ? PRODUCTS.slice() : PRODUCTS.filter((p) => p.cat === cat);
+    if (sortSel.value === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
+    if (sortSel.value === 'za') list.sort((a, b) => b.name.localeCompare(a.name));
+    // Pepper a relevant on-body look in after every sixth product
+    const looks = MJ.LOOKS.filter((l) => l.items.some(([pid]) => list.some((x) => x.id === pid)));
+    let li = 0;
+    grid.innerHTML = list.length ? list.map((p, i) => tile(p) + ((i + 1) % 6 === 0 && li < looks.length ? MJ.lookTile(looks[li++], { flat: false }) : '')).join('')
+      : `<div class="ptile soon"><div class="pimg"><img src="${MJ_A}boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div><div class="pmeta"><span class="pname">Fishing shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
+    document.getElementById('shopTitle').textContent = cat === 'all' ? 'Shop all' : CAT_LONG[cat];
+    document.getElementById('bandLabel').textContent = BAND[cat][0];
+    const img = document.getElementById('bandImg'); img.src = BAND[cat][1]; img.style.objectPosition = BAND[cat][2];
+    document.getElementById('count').textContent = list.length ? list.length + ' product' + (list.length === 1 ? '' : 's') : 'Coming soon';
+    document.querySelectorAll('#tabs a').forEach((a) => a.dataset.c === cat ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.title = 'Mango Jack · ' + (cat === 'all' ? 'Shop' : CAT_LONG[cat]) + '';
+  };
+  window.addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });
+  sortSel.addEventListener('change', render);
+  render();
+}
+
+});
+</script>
