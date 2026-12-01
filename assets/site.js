@@ -454,6 +454,8 @@
   ];
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: 'assets/looks/tournament-cotton-navy-boat.jpg', items: [['tournament-button-up-cotton', 'Navy']] },
+    { img: 'assets/looks/tournament-cotton-navy-back-fishing.jpg', items: [['tournament-button-up-cotton', 'Navy']] },
     { img: 'assets/looks/ruby-sun-shirt-jetty-crabpot.jpg', items: [['ruby-outline-ls-sun-shirt', 'White']] },
     { img: 'assets/looks/game-boat-hoodie-hug-beach.jpg', items: [['protect-flex-game-boat-hoodie', 'White']] },
     { img: 'assets/looks/game-boat-hoodie-sunset-carry.jpg', items: [['protect-flex-game-boat-hoodie', 'White']] },
