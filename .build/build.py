@@ -116,6 +116,8 @@ cart = r'''  // Bag: the real Shopify cart
 js = js[:b0] + cart + js[b1:]
 js = js.replace('Complimentary standard delivery within Australia</p>','{{SHIPNOTE}}</p>') if False else js
 js = links(js, 'site'); js = js_paths(js)
+js = js.replace("  document.body.id = 'top';", "  document.body.id = 'top';\n  if (!window.MJ_STORY) { header = header.replace(/<a[^>]*href=\"\\/pages\\/our-story\"[^>]*>Our story<\\/a>/g, ''); footer = footer.replace(/<a[^>]*href=\"\\/pages\\/our-story\"[^>]*>Our story<\\/a>/g, ''); }")
+js = js.replace('  const header = `', '  let header = `').replace('  const footer = `', '  let footer = `')
 js = js.replace('/* Mango Jack draft', '/* Mango Jack theme (ported from the approved staging site)')
 open(f'{OUT}/assets/site.js','w').write(js)
 

@@ -556,7 +556,7 @@
     `<a href="/collections/all#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c) || 'Soon'}</small><span aria-hidden="true">↗</span></a>`).join('');
   window.MJ = { purl, pdpId, VARIANTS, PRODUCTS, CATS, CAT_LONG, esc, tile, indexList, money, priceText, LOOKS, looksFor, lookTile, siblings, SWATCH };
 
-  const header = `
+  let header = `
   <header class="site" id="hdr">
     <div class="hdr">
       <div class="hdr-l">
@@ -588,7 +588,7 @@
     </div>
   </header>`;
 
-  const footer = `
+  let footer = `
   <footer>
     <div class="f1">
       <a href="#top" aria-label="Back to top"><img src="${MJ_A}logo-colour.png" alt="Mango Jack" loading="lazy"></a>
@@ -612,6 +612,7 @@
   </aside>`;
 
   document.body.id = 'top';
+  if (!window.MJ_STORY) { header = header.replace(/<a[^>]*href="\/pages\/our-story"[^>]*>Our story<\/a>/g, ''); footer = footer.replace(/<a[^>]*href="\/pages\/our-story"[^>]*>Our story<\/a>/g, ''); }
   document.getElementById('site-header').outerHTML = header;
   document.getElementById('site-footer').outerHTML = footer;
 

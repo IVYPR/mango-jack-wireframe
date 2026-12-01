@@ -13,6 +13,7 @@
 {%- if template.name == 'product' %}<meta property="og:type" content="product"><meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">{% else %}<meta property="og:type" content="website"><meta property="og:image" content="https:{{ 'hero.jpg' | asset_url }}">{% endif %}
 {{ 'site.css' | asset_url | stylesheet_tag }}
 <script>
+window.MJ_STORY = {% if pages["our-story"].id %}true{% else %}false{% endif %};
 window.MJ_A = "{{ 'site.css' | asset_url | split: 'site.css' | first }}";
 {%- assign mj_handles = 'mangrove-jack-assassin-tee,mj-beige-dad-cap,mj-broadwater-cord-short,mj-gold-outline-ls-sun-shirt,mj-kids-crabby-ls-sun-shirt,mj-navy-dad-cap,mj-protect-flex-game-boat-hoodie,mj-ruby-outline-ls-sun-shirt,mj-sky-blue-dad-cap,mj-tournament-button-up-cotton,mj-tournament-button-up-ripstop,murray-cod-fresh-tee,sand-whiting-ghost-tee-1' | split: ',' %}
 window.MJ_SHOP = {
