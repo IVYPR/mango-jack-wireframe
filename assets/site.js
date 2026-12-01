@@ -246,6 +246,7 @@
     { img: 'assets/looks/marlin-back-navy-cord.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
     { img: 'assets/looks/coral-trout-salmon-cord.jpg', items: [['broadwater-cord-short-salmon', 'Salmon']] },
     { img: 'assets/looks/dad-cap-beige-driftwood.jpg', items: [['dad-cap-beige', 'Beige']] },
+    { img: 'assets/looks/dad-cap-navy-dashboard.jpg', items: [['dad-cap-navy', 'Navy']] },
     { img: 'assets/looks/dad-cap-beige-car.jpg', items: [['dad-cap-beige', 'Beige']] },
     { img: 'assets/looks/marlin-navy-beige-cord-walk.jpg', items: [['broadwater-cord-short-beige', 'Beige']] },
     { img: 'assets/looks/murray-cod-laughing-navy-cord.jpg', items: [['murray-cod-fresh-tee', 'White'], ['broadwater-cord-short-navy', 'Navy']] },
