@@ -553,7 +553,7 @@
   });
   const count = (c) => PRODUCTS.filter((p) => p.cat === c).length;
   const indexList = (closeAttr) => ['tees', 'shorts', 'headwear', 'fishing'].map((c) =>
-    `<a href="/collections/all#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c) || 'Soon'}</small><span aria-hidden="true">↗</span></a>`).join('');
+    `<a href="/collections/all#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c) || 'Soon'}</small></a>`).join('');
   window.MJ = { purl, pdpId, VARIANTS, PRODUCTS, CATS, CAT_LONG, esc, tile, indexList, money, priceText, LOOKS, looksFor, lookTile, siblings, SWATCH };
 
   let header = `
@@ -573,7 +573,7 @@
       <div class="mega-inner">
         <div>
           <span class="label">Summer 26 · The launch collection</span>
-          <nav class="index" aria-label="Shop categories">${indexList('')}<a href="/collections/all">Shop all<small>${PRODUCTS.length}</small><span aria-hidden="true">↗</span></a></nav>
+          <nav class="index" aria-label="Shop categories">${indexList('')}<a href="/collections/all">Shop all<small>${PRODUCTS.length}</small></a></nav>
           <p class="only-sm" style="gap:22px;margin-top:18px"><a class="navlink" href="/pages/our-story">Our story</a><a class="navlink" href="/pages/contact">Contact</a><button class="navlink" type="button" id="searchBtn2">Search</button></p>
         </div>
         <a href="/collections/all" class="media"><img class="bg" src="${MJ_A}kids-beach.jpg" alt="" loading="lazy"></a>
