@@ -55,16 +55,29 @@
   };
   const grid = document.getElementById('grid');
   const sortSel = document.getElementById('sort');
+  const mq = window.matchMedia('(max-width:760px)');
+  const STUDIO = /(bar-grill-navy-cord|coral-trout-salmon-cord|kids-crab|kids-ruby-1|kids-ruby-2|ladies-mangrove-beige-cord|large-outline-tee|mangrove-relaxed-beige-cord|mangrove-salmon-cord|marlin-back-navy-cord|marlin-front-navy-cord|murray-cod-laughing-navy-cord|navy-cord-murray-wall|offshore-beige-cord)\./;
   const render = () => {
     const h = location.hash.slice(1);
     const cat = CATS[h] ? h : 'all';
     let list = cat === 'all' ? PRODUCTS.slice() : PRODUCTS.filter((p) => p.cat === cat);
     if (sortSel.value === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
     if (sortSel.value === 'za') list.sort((a, b) => b.name.localeCompare(a.name));
-    // Pepper a relevant on-body look in after every sixth product
-    const looks = MJ.LOOKS.filter((l) => l.items.some(([pid]) => list.some((x) => x.id === pid)));
-    let li = 0;
-    grid.innerHTML = list.length ? list.map((p, i) => tile(p) + ((i + 1) % 6 === 0 && li < looks.length ? MJ.lookTile(looks[li++], { flat: false }) : '')).join('')
+    // Pepper relevant on-body looks through the grid. On mobile, more often and full width, campaign shots first
+    const mobile = mq.matches;
+    let looks = MJ.LOOKS.filter((l) => l.items.some(([pid]) => list.some((x) => x.id === pid)));
+    if (mobile) looks = looks.filter((l) => !STUDIO.test(l.img));
+    const every = mobile ? (list.length <= 6 ? 2 : 4) : 6;
+    const used = new Set();
+    const look = (near) => {
+      const ids = new Set(near.map((x) => x.id));
+      const l = looks.find((k) => !used.has(k) && k.items.some(([pid]) => ids.has(pid))) || looks.find((k) => !used.has(k));
+      if (!l) return '';
+      used.add(l);
+      const t = MJ.lookTile(l, { flat: false });
+      return mobile ? t.replace('<figure class="look">', '<figure class="look wide">') : t;
+    };
+    grid.innerHTML = list.length ? list.map((p, i) => tile(p) + ((i + 1) % every === 0 && i + 1 < list.length ? look(list.slice(i + 1 - every, i + 1)) : '')).join('')
       : `<div class="ptile soon"><div class="pimg"><img src="assets/boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div><div class="pmeta"><span class="pname">Fishing shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
     document.getElementById('shopTitle').textContent = cat === 'all' ? 'Shop all' : CAT_LONG[cat];
     document.getElementById('bandLabel').textContent = BAND[cat][0];
@@ -75,6 +88,7 @@
   };
   window.addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });
   sortSel.addEventListener('change', render);
+  mq.addEventListener('change', render);
   render();
 }
 </script>
