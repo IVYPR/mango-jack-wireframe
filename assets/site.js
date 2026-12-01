@@ -17,12 +17,12 @@
       "stock": {
         "White": {
           "XS": false,
-          "S": false,
-          "M": false,
-          "L": false,
-          "XL": false,
-          "2XL": false,
-          "3XL": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
           "4XL": false,
           "5XL": false
         }
@@ -60,7 +60,7 @@
     },
     {
       "id": "mangrove-jack-tee",
-      "name": "Mangrove Jack Tee",
+      "name": "Mangrove Jack Assassin Tee",
       "cat": "tees",
       "colours": [
         {
@@ -69,12 +69,26 @@
           "back": "assets/products/mangrove-jack-tee-white-back.jpg"
         }
       ],
-      "fabric": "Reg Fit Tee, 100% cotton 195gsm",
-      "price": 54.99
+      "price": 54.99,
+      "stock": {
+        "White": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "The Mangrove Jack is the nastiest estuary fish out there, and we wanted to pay homage to the ultimate estuary assassin by way of a detailed pencil artwork design, rendered precisely by our inhouse artist.",
+      "fabric": "Reg Fit Tee, 100% cotton 195gsm"
     },
     {
       "id": "broadwater-cord-short-beige",
-      "name": "Broadwater Cord Short",
+      "name": "MJ Broadwater Cord Short",
       "cat": "shorts",
       "colours": [
         {
@@ -83,15 +97,14 @@
           "back": "assets/products/broadwater-cord-short-beige-back.jpg"
         }
       ],
-      "tag": "New",
       "price": 79.99,
       "stock": {
         "Beige": {
           "XS": false,
           "S": true,
           "M": false,
-          "L": false,
-          "XL": false,
+          "L": true,
+          "XL": true,
           "2XL": true,
           "3XL": true,
           "4XL": false,
@@ -99,13 +112,14 @@
         }
       },
       "group": "broadwater-cord-short",
+      "fit": "Men's",
       "desc": "Our Broadwater Cord short is the ultimate in coastal comfort and effortless style. It blends undeniable class with a relaxed beach vibe.",
       "fabric": "Corduroy Shorts, 100% cotton 340-350gsm",
-      "fit": "Men's"
+      "tag": "New"
     },
     {
       "id": "broadwater-cord-short-navy",
-      "name": "Broadwater Cord Short",
+      "name": "MJ Broadwater Cord Short",
       "cat": "shorts",
       "colours": [
         {
@@ -114,7 +128,6 @@
           "back": "assets/products/broadwater-cord-short-navy-back.jpg"
         }
       ],
-      "tag": "New",
       "price": 79.99,
       "stock": {
         "Navy": {
@@ -130,13 +143,14 @@
         }
       },
       "group": "broadwater-cord-short",
+      "fit": "Men's",
       "desc": "Our Broadwater Cord short is the ultimate in coastal comfort and effortless style. It blends undeniable class with a relaxed beach vibe.",
       "fabric": "Corduroy Shorts, 100% cotton 340-350gsm",
-      "fit": "Men's"
+      "tag": "New"
     },
     {
       "id": "broadwater-cord-short-salmon",
-      "name": "Broadwater Cord Short",
+      "name": "MJ Broadwater Cord Short",
       "cat": "shorts",
       "colours": [
         {
@@ -145,7 +159,6 @@
           "back": "assets/products/broadwater-cord-short-salmon-back.jpg"
         }
       ],
-      "tag": "New",
       "price": 79.99,
       "stock": {
         "Salmon": {
@@ -161,13 +174,14 @@
         }
       },
       "group": "broadwater-cord-short",
+      "fit": "Men's",
       "desc": "Our Broadwater Cord short is the ultimate in coastal comfort and effortless style. It blends undeniable class with a relaxed beach vibe.",
       "fabric": "Corduroy Shorts, 100% cotton 340-350gsm",
-      "fit": "Men's"
+      "tag": "New"
     },
     {
       "id": "dad-cap-beige",
-      "name": "Dad Cap",
+      "name": "MJ Beige Dad Cap",
       "cat": "headwear",
       "colours": [
         {
@@ -188,7 +202,7 @@
     },
     {
       "id": "dad-cap-sky-blue",
-      "name": "Dad Cap",
+      "name": "MJ Sky Blue Dad Cap",
       "cat": "headwear",
       "colours": [
         {
@@ -209,7 +223,7 @@
     },
     {
       "id": "dad-cap-navy",
-      "name": "Dad Cap",
+      "name": "MJ Navy Dad Cap",
       "cat": "headwear",
       "colours": [
         {
@@ -227,6 +241,215 @@
       "desc": "Our Dad caps feature a clean and understated embroidered MJ logo design and has the versatility for everyday wear without losing the relaxed saltwater feel.",
       "fit": "Men's",
       "group": "dad-cap"
+    },
+    {
+      "id": "tournament-button-up-ripstop",
+      "name": "MJ Tournament Button up - Ripstop",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/tournament-button-up-ripstop-navy-front.jpg",
+          "back": "assets/products/tournament-button-up-ripstop-navy-back.jpg"
+        },
+        {
+          "name": "Beige",
+          "front": "assets/products/tournament-button-up-ripstop-beige-front.jpg",
+          "back": "assets/products/tournament-button-up-ripstop-beige-back.jpg"
+        }
+      ],
+      "price": 99.99,
+      "stock": {
+        "Navy": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        },
+        "Beige": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "Keep cool and well covered with our Tournament-style button up shirts, a classic fishing design with subtle but classy MJ branding. Our Tournament shirts are engineered for performance and style and function.",
+      "fabric": "Ripstop Button-up, 100% polyester 120gsm",
+      "tag": "New"
+    },
+    {
+      "id": "tournament-button-up-cotton",
+      "name": "MJ Tournament Button up - Cotton",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/tournament-button-up-cotton-white-front.jpg",
+          "back": "assets/products/tournament-button-up-cotton-white-back.jpg"
+        },
+        {
+          "name": "Navy",
+          "front": "assets/products/tournament-button-up-cotton-navy-front.jpg",
+          "back": "assets/products/tournament-button-up-cotton-navy-back.jpg"
+        }
+      ],
+      "price": 99.99,
+      "stock": {
+        "White": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        },
+        "Navy": {
+          "XS": false,
+          "S": false,
+          "M": false,
+          "L": true,
+          "XL": true,
+          "2XL": false,
+          "3XL": false,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "Keep cool and well covered with our Tournament-style button up shirts, a classic fishing design with subtle but classy MJ branding. Our Tournament shirts are engineered for performance and style and function.",
+      "fabric": "Cotton Button-up, 100% cotton 120gsm",
+      "tag": "New"
+    },
+    {
+      "id": "gold-outline-ls-sun-shirt",
+      "name": "MJ Gold Outline LS Sun Shirt",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/gold-outline-ls-sun-shirt-navy-front.jpg",
+          "back": "assets/products/gold-outline-ls-sun-shirt-navy-back.jpg"
+        }
+      ],
+      "price": 64.99,
+      "stock": {
+        "Navy": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "Featuring a bold yet simple MJ outline logo, the understated design of our long-sleeve polo is perfectly suited to any of your on-water activities, whatever they may consist of.",
+      "fabric": "Long-sleeve Polo, 100% polyester 150gsm"
+    },
+    {
+      "id": "ruby-outline-ls-sun-shirt",
+      "name": "MJ Ruby Outline LS Sun Shirt",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/ruby-outline-ls-sun-shirt-white-front.jpg",
+          "back": "assets/products/ruby-outline-ls-sun-shirt-white-back.jpg"
+        }
+      ],
+      "price": 64.99,
+      "stock": {
+        "White": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "Featuring a bold yet simple MJ outline logo, the understated design of our long-sleeve polo is perfectly suited to any of your on-water activities, whatever they may consist of.",
+      "fabric": "Long-sleeve Polo, 100% polyester 150gsm"
+    },
+    {
+      "id": "protect-flex-game-boat-hoodie",
+      "name": "MJ Protect Flex Game Boat Hoodie",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/protect-flex-game-boat-hoodie-white-front.jpg",
+          "back": "assets/products/protect-flex-game-boat-hoodie-white-back.jpg"
+        }
+      ],
+      "price": 99.99,
+      "stock": {
+        "White": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "This design features a vintage-inspired game fishing boat design that celebrates a classic vessel from a bygone era and evokes a sense of offshore adventure, and that talks directly to the narrative of \"A life well fished\"."
+    },
+    {
+      "id": "kids-crabby-ls-sun-shirt",
+      "name": "MJ Kids Crabby LS Sun Shirt",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/kids-crabby-ls-sun-shirt-navy-front.jpg",
+          "back": "assets/products/kids-crabby-ls-sun-shirt-navy-back.jpg"
+        }
+      ],
+      "price": 59.99,
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y",
+        "12Y",
+        "14Y",
+        "16Y"
+      ],
+      "stock": {
+        "Navy": {
+          "4Y": true,
+          "6Y": true,
+          "8Y": true,
+          "10Y": true,
+          "12Y": true,
+          "14Y": false,
+          "16Y": false
+        }
+      },
+      "desc": "This design features everyone's favourite crustacean, the mighty mud crab, and has been arranged in a playful yet stylish print for kids who are living a life well fished. This sublimated polo is perfect for the active kid needing a durable but stylish shirt to live a life well fished.",
+      "fabric": "Youth Long-sleeve Polo, 100% polyester 150gsm",
+      "fit": "Kids"
     }
   ];
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
