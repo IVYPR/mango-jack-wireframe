@@ -1,1 +1,65 @@
+{%- case page.handle -%}
+{%- when 'our-story', 'about', 'about-us' -%}
+{%- assign mj_hero = true -%}
+<main id="main">
+  <section class="media shade hero" aria-label="Our story">
+    <img class="bg" src="{{ 'kids-beach.jpg' | asset_url }}" alt="Four kids on the beach in Mango Jack tees." style="object-position:50% 40%">
+    <div class="caption">
+      <div><span class="label">Our story</span><h1>Fished in,<br>passed down.</h1></div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <span class="label">A life well fished</span>
+    <p>Our families have been fishing up and down the coastlines and rivers of Australia for years. And we've been doing it wearing Mango Jack.</p>
+    <p>Fishing apparel built to live in, fish in and eventually pass down to the next generation. Gear that's made to make memories in, tough enough for decades of school holidays and Aussie sand, salt and sun.</p>
+  </section>
+
+  <section class="media shade film" aria-label="Worn in but never worn out">
+    <img class="bg" src="{{ 'boat-shirt.jpg' | asset_url }}" alt="Angler on a boat in a white Mango Jack fishing shirt.">
+    <div class="caption"><div><h2>Worn in but<br>never worn out.</h2></div></div>
+  </section>
+
+  <section class="prose">
+    <p>High performance saltwater gear built to camp in. Wrestle with a tent in. Fish in. Catch nothing in. Drink in. Talk about the one that got away in. Get the fire going in. Nod off in a camping chair in. Wake up a little sunburnt in. Head to the surf club for a feed and look good in.</p>
+    <p style="margin-top:32px"><a class="textlink" href="/collections/all">Shop the launch collection <span aria-hidden="true">↗</span></a></p>
+  </section>
+</main>
+
+{%- when 'contact' -%}
+<main id="main">
+  <div class="wrap contact" style="position:relative">
+    <section aria-labelledby="cH">
+      <span class="label">Contact</span>
+      <h1 class="h2" id="cH" style="margin-bottom:20px">Get in touch.</h1>
+      <p class="copy" style="margin-bottom:36px">Questions about sizing, an order or where we're fishing next. We'll get back to you within one business day.</p>
+      {%- form 'contact', id: 'cForm' -%}
+{%- if form.posted_successfully? -%}<p class="copy" style="margin-bottom:24px">Thanks, your message is on its way. We'll get back to you within one business day.</p>{%- endif -%}
+{%- if form.errors -%}<p class="small" style="color:#b42318;margin-bottom:16px">Please add your name, a valid email and a message.</p>{%- endif -%}
+        <div class="field"><label for="cName">Name</label><input id="cName" name="contact[name]" autocomplete="name" required></div>
+        <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="contact[email]" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="cTopic">Topic</label>
+          <select id="cTopic" name="contact[Topic]"><option>Order or delivery</option><option>Sizing</option><option>Returns</option><option>Wholesale</option><option>Something else</option></select></div>
+        <div class="field"><label for="cOrder">Order number (optional)</label><input id="cOrder" name="contact[Order number]"></div>
+        <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="contact[body]" required></textarea></div>
+        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>
+{%- endform -%}
+    </section>
+
+    <aside class="cinfo" aria-label="Contact details">
+      <div><span class="label">Phone</span><p>1300 734 708</p></div>
+      <div><span class="label">Instagram</span><p><a href="#" class="textlink">@MangoJack_AU <span aria-hidden="true">↗</span></a></p></div>
+      <div id="faq" class="acc">
+        <span class="label">FAQs</span>
+        <details><summary>How do your tees fit?</summary><p>A relaxed unisex fit. Between sizes? Take your usual size for a classic fit or size down for a closer one. [Size chart to come.]</p></details>
+        <details><summary>How long does delivery take?</summary><p>Standard delivery within Australia is complimentary and usually takes [X to X] business days.</p></details>
+        <details><summary>Can I return something?</summary><p>Yes. Unworn items with tags can be returned within [XX] days. See the refund policy for details.</p></details>
+        <details><summary>Do you ship overseas?</summary><p>[Yes / Not yet. Confirm before launch.]</p></details>
+      </div>
+    </aside>
+  </div>
+</main>
+
+{%- else -%}
 <main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:760px"><span class="label">Mango Jack</span><h1 class="h2" style="margin-bottom:24px">{{ page.title }}</h1><div class="copy rte">{{ page.content }}</div></div></main>
+{%- endcase -%}

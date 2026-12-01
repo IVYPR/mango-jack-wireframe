@@ -168,7 +168,10 @@ form=('{%- form \'contact\', id: \'cForm\' -%}\n'
  '        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>\n{%- endform -%}')
 m=re.sub(r'<form id="cForm".*?</form>', lambda _: form, m, flags=re.S)
 tmpl('page.contact.liquid',m,[],h)
-open(f'{OUT}/templates/page.liquid','w').write('<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:760px"><span class="label">Mango Jack</span><h1 class="h2" style="margin-bottom:24px">{{ page.title }}</h1><div class="copy rte">{{ page.content }}</div></div></main>\n')
+os.rename(f'{OUT}/templates/page.our-story.liquid', '/tmp/os.liquid'); os.rename(f'{OUT}/templates/page.contact.liquid', '/tmp/ct.liquid')
+generic='<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:760px"><span class="label">Mango Jack</span><h1 class="h2" style="margin-bottom:24px">{{ page.title }}</h1><div class="copy rte">{{ page.content }}</div></div></main>\n'
+open(f'{OUT}/templates/page.liquid','w').write("{%- case page.handle -%}\n{%- when 'our-story', 'about', 'about-us' -%}\n"+open('/tmp/os.liquid').read()+"\n{%- when 'contact' -%}\n"+open('/tmp/ct.liquid').read()+"\n{%- else -%}\n"+generic+"{%- endcase -%}\n")
+if False: open(f'{OUT}/templates/page.liquid','w').write('<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:760px"><span class="label">Mango Jack</span><h1 class="h2" style="margin-bottom:24px">{{ page.title }}</h1><div class="copy rte">{{ page.content }}</div></div></main>\n')
 for f in ['cart','search','404','list-collections','blog','article','password','gift_card','customers/account','customers/login','customers/order','customers/register','customers/addresses','customers/activate_account','customers/reset_password']:
     src=f'/home/claude/mj-theme-build/tpl/{f}.liquid'
     if os.path.exists(src): shutil.copy(src, f'{OUT}/templates/{f}.liquid')

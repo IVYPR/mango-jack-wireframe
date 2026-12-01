@@ -32,7 +32,7 @@ window.MJ_SHOP = {
   if template.name == 'index' or template.name == 'collection'
     assign hero = true
   endif
-  if template == 'page.our-story'
+  if template.name == 'page' and page.handle == 'our-story'
     assign hero = true
   endif
 -%}
