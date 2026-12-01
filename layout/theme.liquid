@@ -15,7 +15,7 @@
 <script>
 window.MJ_STORY = {{ settings.show_our_story | json }};
 window.MJ_A = "{{ 'site.css' | asset_url | split: 'site.css' | first }}";
-{%- assign mj_handles = 'mangrove-jack-assassin-tee,mj-beige-dad-cap,mj-broadwater-cord-short,mj-gold-outline-ls-sun-shirt,mj-kids-crabby-ls-sun-shirt,mj-navy-dad-cap,mj-protect-flex-game-boat-hoodie,mj-ruby-outline-ls-sun-shirt,mj-sky-blue-dad-cap,mj-tournament-button-up-cotton,mj-tournament-button-up-ripstop,murray-cod-fresh-tee,sand-whiting-ghost-tee-1' | split: ',' %}
+{%- assign mj_handles = 'mangrove-jack-assassin-tee,marlin-compass-oversize-tee,mj-beige-dad-cap,mj-broadwater-cord-short,mj-crabby-kids-rashie,mj-crabby-kids-tee,mj-gold-outline-ls-sun-shirt,mj-kids-crabby-ls-sun-shirt,mj-kids-gold-outline-tee,mj-kids-ruby-bubble-rashie,mj-kids-ruby-bubble-tee,mj-ladies-pink-cap,mj-ladies-white-cap,mj-navy-dad-cap,mj-outline-logo-regfit-tee,mj-protect-flex-game-boat-hoodie,mj-ruby-outline-ls-sun-shirt,mj-sky-blue-dad-cap,mj-tournament-button-up-cotton,mj-tournament-button-up-ripstop,murray-cod-fresh-tee,sand-whiting-ghost-tee-1' | split: ',' %}
 window.MJ_SHOP = {
 {%- for h in mj_handles -%}
 {%- assign p = all_products[h] -%}
