@@ -24,10 +24,10 @@
     <div class="row-hd">
       <h2 class="sr" id="new-title">New in</h2>
       <div class="qtabs" role="group" aria-label="Filter new arrivals" id="qtabs">
-        <button type="button" data-c="tees" aria-pressed="false">T-shirts</button>
+        <button type="button" data-c="tees" aria-pressed="false">Shirts</button>
         <button type="button" data-c="shorts" aria-pressed="false">Shorts</button>
+        <button type="button" data-c="fishing" aria-pressed="false">Fishing Shirts</button>
         <button type="button" data-c="headwear" aria-pressed="false">Headwear</button>
-        <button type="button" data-c="fishing" aria-pressed="false">Fishing shirts</button>
         <button type="button" data-c="all" aria-pressed="true">New in</button>
       </div>
       <a class="textlink" href="shop.html" id="newAll">Shop all <span aria-hidden="true">↗︎</span></a>
@@ -97,7 +97,7 @@
     const list = c === 'all' ? pick.map((id) => PRODUCTS.find((p) => p.id === id)) : PRODUCTS.filter((p) => p.cat === c).slice(0, 4);
     document.getElementById('newIn').innerHTML = list.length ? list.map(tile).join('') : `
       <div class="ptile soon"><div class="pimg"><img src="assets/boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div>
-        <div class="pmeta"><span class="pname">Fishing shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
+        <div class="pmeta"><span class="pname">Fishing Shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
     document.getElementById('newAll').href = c === 'all' || !list.length ? 'shop.html' : 'shop.html#' + c;
     document.querySelectorAll('#qtabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === c));
   };

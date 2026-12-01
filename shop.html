@@ -22,10 +22,10 @@
   <div class="wrap" style="padding-bottom:clamp(60px,8vw,110px)">
     <nav class="tabs" aria-label="Categories" id="tabs">
       <a href="shop.html#all" data-c="all">All</a>
-      <a href="shop.html#tees" data-c="tees">T-shirts</a>
+      <a href="shop.html#tees" data-c="tees">Shirts</a>
       <a href="shop.html#shorts" data-c="shorts">Shorts</a>
+      <a href="shop.html#fishing" data-c="fishing">Fishing Shirts</a>
       <a href="shop.html#headwear" data-c="headwear">Headwear</a>
-      <a href="shop.html#fishing" data-c="fishing">Fishing shirts</a>
     </nav>
     <div class="shop-bar">
       <span class="small" id="count" aria-live="polite"></span>
@@ -78,7 +78,7 @@
       return t;
     };
     grid.innerHTML = list.length ? list.map((p, i) => tile(p) + ((i + 1) % every === 0 && i + 1 < list.length ? look(list.slice(i + 1 - every, i + 1)) : '')).join('')
-      : `<div class="ptile soon"><div class="pimg"><img src="assets/boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div><div class="pmeta"><span class="pname">Fishing shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
+      : `<div class="ptile soon"><div class="pimg"><img src="assets/boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div><div class="pmeta"><span class="pname">Fishing Shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
     document.getElementById('shopTitle').textContent = cat === 'all' ? 'Shop all' : CAT_LONG[cat];
     document.getElementById('bandLabel').textContent = BAND[cat][0];
     const img = document.getElementById('bandImg'); img.src = BAND[cat][1]; img.style.objectPosition = BAND[cat][2];
