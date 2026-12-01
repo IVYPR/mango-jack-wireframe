@@ -503,7 +503,7 @@
     { img: 'assets/looks/offshore-beige-cord.jpg', items: [['broadwater-cord-short-beige', 'Beige']] },
     { img: 'assets/looks/ladies-mangrove-beige-cord.jpg', items: [['mangrove-jack-tee', 'White']] },
     { img: 'assets/looks/bar-grill-navy-cord.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
-    { img: 'assets/looks/navy-cord-detail-riverbank.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
+    { img: 'assets/looks/navy-cord-wading.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
     { img: 'assets/looks/marlin-front-navy-cord.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
     { img: 'assets/looks/marlin-back-navy-cord.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
     { img: 'assets/looks/coral-trout-salmon-cord.jpg', items: [['broadwater-cord-short-salmon', 'Salmon']] },
