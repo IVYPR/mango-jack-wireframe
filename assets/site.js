@@ -243,7 +243,7 @@
       "group": "dad-cap"
     },
     {
-      "id": "tournament-button-up-ripstop",
+      "id": "tournament-button-up-ripstop-navy",
       "name": "MJ Tournament Button up - Ripstop",
       "cat": "fishing",
       "colours": [
@@ -251,11 +251,6 @@
           "name": "Navy",
           "front": (MJ_A+"p-tournament-button-up-ripstop-navy-front.jpg"),
           "back": (MJ_A+"p-tournament-button-up-ripstop-navy-back.jpg")
-        },
-        {
-          "name": "Beige",
-          "front": (MJ_A+"p-tournament-button-up-ripstop-beige-front.jpg"),
-          "back": (MJ_A+"p-tournament-button-up-ripstop-beige-back.jpg")
         }
       ],
       "price": 99.99,
@@ -270,7 +265,26 @@
           "3XL": true,
           "4XL": false,
           "5XL": false
-        },
+        }
+      },
+      "desc": "Keep cool and well covered with our Tournament-style button up shirts, a classic fishing design with subtle but classy MJ branding. Our Tournament shirts are engineered for performance and style and function.",
+      "fabric": "Ripstop Button-up, 100% polyester 120gsm",
+      "tag": "New",
+      "group": "tournament-button-up-ripstop"
+    },
+    {
+      "id": "tournament-button-up-ripstop-beige",
+      "name": "MJ Tournament Button up - Ripstop",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "Beige",
+          "front": (MJ_A+"p-tournament-button-up-ripstop-beige-front.jpg"),
+          "back": (MJ_A+"p-tournament-button-up-ripstop-beige-back.jpg")
+        }
+      ],
+      "price": 99.99,
+      "stock": {
         "Beige": {
           "XS": false,
           "S": true,
@@ -285,10 +299,11 @@
       },
       "desc": "Keep cool and well covered with our Tournament-style button up shirts, a classic fishing design with subtle but classy MJ branding. Our Tournament shirts are engineered for performance and style and function.",
       "fabric": "Ripstop Button-up, 100% polyester 120gsm",
-      "tag": "New"
+      "tag": "New",
+      "group": "tournament-button-up-ripstop"
     },
     {
-      "id": "tournament-button-up-cotton",
+      "id": "tournament-button-up-cotton-white",
       "name": "MJ Tournament Button up - Cotton",
       "cat": "fishing",
       "colours": [
@@ -296,11 +311,6 @@
           "name": "White",
           "front": (MJ_A+"p-tournament-button-up-cotton-white-front.jpg"),
           "back": (MJ_A+"p-tournament-button-up-cotton-white-back.jpg")
-        },
-        {
-          "name": "Navy",
-          "front": (MJ_A+"p-tournament-button-up-cotton-navy-front.jpg"),
-          "back": (MJ_A+"p-tournament-button-up-cotton-navy-back.jpg")
         }
       ],
       "price": 99.99,
@@ -315,7 +325,26 @@
           "3XL": true,
           "4XL": false,
           "5XL": false
-        },
+        }
+      },
+      "desc": "Keep cool and well covered with our Tournament-style button up shirts, a classic fishing design with subtle but classy MJ branding. Our Tournament shirts are engineered for performance and style and function.",
+      "fabric": "Cotton Button-up, 100% cotton 120gsm",
+      "tag": "New",
+      "group": "tournament-button-up-cotton"
+    },
+    {
+      "id": "tournament-button-up-cotton-navy",
+      "name": "MJ Tournament Button up - Cotton",
+      "cat": "fishing",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": (MJ_A+"p-tournament-button-up-cotton-navy-front.jpg"),
+          "back": (MJ_A+"p-tournament-button-up-cotton-navy-back.jpg")
+        }
+      ],
+      "price": 99.99,
+      "stock": {
         "Navy": {
           "XS": false,
           "S": false,
@@ -330,7 +359,8 @@
       },
       "desc": "Keep cool and well covered with our Tournament-style button up shirts, a classic fishing design with subtle but classy MJ branding. Our Tournament shirts are engineered for performance and style and function.",
       "fabric": "Cotton Button-up, 100% cotton 120gsm",
-      "tag": "New"
+      "tag": "New",
+      "group": "tournament-button-up-cotton"
     },
     {
       "id": "gold-outline-ls-sun-shirt",
@@ -453,7 +483,7 @@
     }
   ];
   // ---- Shopify live data: price, stock and variant ids by handle ----
-  const MJ_HANDLE = {"murray-cod-fresh-tee": "murray-cod-fresh-tee", "sand-whiting-tee": "sand-whiting-ghost-tee-1", "mangrove-jack-tee": "mangrove-jack-assassin-tee", "broadwater-cord-short-beige": "mj-broadwater-cord-short", "broadwater-cord-short-navy": "mj-broadwater-cord-short", "broadwater-cord-short-salmon": "mj-broadwater-cord-short", "dad-cap-beige": "mj-beige-dad-cap", "dad-cap-sky-blue": "mj-sky-blue-dad-cap", "dad-cap-navy": "mj-navy-dad-cap", "tournament-button-up-ripstop": "mj-tournament-button-up-ripstop", "tournament-button-up-cotton": "mj-tournament-button-up-cotton", "gold-outline-ls-sun-shirt": "mj-gold-outline-ls-sun-shirt", "ruby-outline-ls-sun-shirt": "mj-ruby-outline-ls-sun-shirt", "protect-flex-game-boat-hoodie": "mj-protect-flex-game-boat-hoodie", "kids-crabby-ls-sun-shirt": "mj-kids-crabby-ls-sun-shirt"};
+  const MJ_HANDLE = {"murray-cod-fresh-tee": "murray-cod-fresh-tee", "sand-whiting-tee": "sand-whiting-ghost-tee-1", "mangrove-jack-tee": "mangrove-jack-assassin-tee", "broadwater-cord-short-beige": "mj-broadwater-cord-short", "broadwater-cord-short-navy": "mj-broadwater-cord-short", "broadwater-cord-short-salmon": "mj-broadwater-cord-short", "dad-cap-beige": "mj-beige-dad-cap", "dad-cap-sky-blue": "mj-sky-blue-dad-cap", "dad-cap-navy": "mj-navy-dad-cap", "tournament-button-up-ripstop-navy": "mj-tournament-button-up-ripstop", "tournament-button-up-ripstop-beige": "mj-tournament-button-up-ripstop", "tournament-button-up-cotton-white": "mj-tournament-button-up-cotton", "tournament-button-up-cotton-navy": "mj-tournament-button-up-cotton", "gold-outline-ls-sun-shirt": "mj-gold-outline-ls-sun-shirt", "ruby-outline-ls-sun-shirt": "mj-ruby-outline-ls-sun-shirt", "protect-flex-game-boat-hoodie": "mj-protect-flex-game-boat-hoodie", "kids-crabby-ls-sun-shirt": "mj-kids-crabby-ls-sun-shirt"};
   const SIZE_NORM = { Small: 'S', Medium: 'M', Large: 'L', 'Extra Large': 'XL' };
   const SHOP = window.MJ_SHOP || {};
   const VARIANTS = {};
@@ -481,11 +511,11 @@
 
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
-    { img: (MJ_A+'l-tournament-cotton-navy-back-fishing.jpg'), items: [['tournament-button-up-ripstop', 'Navy']] },
-    { img: (MJ_A+'l-tournament-cotton-white-beach-fishing.jpg'), items: [['tournament-button-up-cotton', 'White']] },
-    { img: (MJ_A+'l-tournament-cotton-white-boat-detail.jpg'), items: [['tournament-button-up-cotton', 'White']] },
-    { img: (MJ_A+'l-tournament-cotton-navy-boat.jpg'), items: [['tournament-button-up-cotton', 'Navy']] },
-    { img: (MJ_A+'l-tournament-cotton-navy-back-fishing.jpg'), items: [['tournament-button-up-cotton', 'Navy']] },
+    { img: (MJ_A+'l-tournament-cotton-navy-back-fishing.jpg'), items: [['tournament-button-up-ripstop-navy', 'Navy']] },
+    { img: (MJ_A+'l-tournament-cotton-white-beach-fishing.jpg'), items: [['tournament-button-up-cotton-white', 'White']] },
+    { img: (MJ_A+'l-tournament-cotton-white-boat-detail.jpg'), items: [['tournament-button-up-cotton-white', 'White']] },
+    { img: (MJ_A+'l-tournament-cotton-navy-boat.jpg'), items: [['tournament-button-up-cotton-navy', 'Navy']] },
+    { img: (MJ_A+'l-tournament-cotton-navy-back-fishing.jpg'), items: [['tournament-button-up-cotton-navy', 'Navy']] },
     { img: (MJ_A+'l-ruby-sun-shirt-jetty-crabpot.jpg'), items: [['ruby-outline-ls-sun-shirt', 'White']] },
     { img: (MJ_A+'l-game-boat-hoodie-hug-beach.jpg'), items: [['protect-flex-game-boat-hoodie', 'White']] },
     { img: (MJ_A+'l-game-boat-hoodie-sunset-carry.jpg'), items: [['protect-flex-game-boat-hoodie', 'White']] },
