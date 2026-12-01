@@ -557,8 +557,8 @@
       <a class="pimg" href="${purl(l.items[0][0])}"><img src="${l.img}" alt="Model wearing ${esc(l.items.map(([pid]) => (PRODUCTS.find((x) => x.id === pid) || {}).name).join(' and '))}" loading="lazy">${(() => { const p = PRODUCTS.find((x) => x.id === l.items[0][0]); const c = p && (p.colours.find((x) => x.name === l.items[0][1]) || p.colours[0]); return c && opts.flat !== false ? `<img class="alt alt-flat" src="${c.front}" alt="" loading="lazy">` : ''; })()}</a>
       <figcaption><span class="small">${STILL.test(l.img) ? 'In the wild' : 'Wearing'}</span> ${wearing(l)}</figcaption>
     </figure>`;
-  const CATS = { tees: 'T-shirts', shorts: 'Shorts', headwear: 'Headwear', fishing: 'Fishing shirts' };
-  const CAT_LONG = { tees: 'T-shirts', shorts: 'Shorts', headwear: 'Headwear', fishing: 'Fishing shirts' };
+  const CATS = { tees: 'Shirts', shorts: 'Shorts', fishing: 'Fishing Shirts', headwear: 'Headwear' };
+  const CAT_LONG = { tees: 'Shirts', shorts: 'Shorts', fishing: 'Fishing Shirts', headwear: 'Headwear' };
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => '$' + n.toFixed(2);
   const priceText = (p) => p.price ? money(p.price) : '[$PRICE]';
@@ -584,7 +584,7 @@
     if (next && t) { t.outerHTML = tile(next); const nt = document.querySelector(`.ptile[data-id="${next.id}"] .swatch[data-to="${next.id}"]`); if (nt) nt.focus(); }
   });
   const count = (c) => PRODUCTS.filter((p) => p.cat === c).length;
-  const indexList = (closeAttr) => ['tees', 'shorts', 'headwear', 'fishing'].map((c) =>
+  const indexList = (closeAttr) => ['tees', 'shorts', 'fishing', 'headwear'].map((c) =>
     `<a href="/collections/all#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c) || 'Soon'}</small></a>`).join('');
   window.MJ = { purl, pdpId, VARIANTS, PRODUCTS, CATS, CAT_LONG, esc, tile, indexList, money, priceText, LOOKS, looksFor, lookTile, siblings, SWATCH };
 
