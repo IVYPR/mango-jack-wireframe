@@ -1,3 +1,0 @@
-{%- layout none -%}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mango Jack gift card</title>{{ 'site.css' | asset_url | stylesheet_tag }}</head>
-<body><main class="wrap" style="padding:60px 0;text-align:center"><img src="{{ 'logo-colour.png' | asset_url }}" alt="Mango Jack" style="width:160px;margin:0 auto 24px"><h1 class="h2">{{ gift_card.initial_value | money }} gift card</h1><p class="copy" style="margin:16px auto">Balance {{ gift_card.balance | money }}</p><p style="font-size:22px;letter-spacing:.1em">{{ gift_card.code | format_code }}</p><p style="margin-top:24px"><a class="btn" href="{{ shop.url }}">Shop now</a></p></main></body></html>
