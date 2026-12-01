@@ -1,0 +1,11 @@
+<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0">
+  <span class="label">Search</span><h1 class="h2" style="margin-bottom:24px">{% if search.performed %}Results for "{{ search.terms | escape }}"{% else %}Search{% endif %}</h1>
+  <form action="{{ routes.search_url }}" method="get" class="field" style="max-width:520px"><label for="sq">Search products</label><input id="sq" type="search" name="q" value="{{ search.terms | escape }}"></form>
+  {%- if search.performed -%}
+  <div class="pgrid" style="margin-top:32px">
+    {%- for item in search.results -%}{%- if item.object_type == 'product' -%}
+    <a class="ptile" href="{{ item.url }}"><div class="pimg"><img src="{{ item.featured_image | image_url: width: 600 }}" alt="{{ item.title | escape }}" loading="lazy"></div><div class="pmeta"><span class="pname">{{ item.title }}</span><span class="pprice">{{ item.price | money }}</span></div></a>
+    {%- endif -%}{%- else -%}<p class="copy">No matches yet. Try tee, short or cap.</p>{%- endfor -%}
+  </div>
+  {%- endif -%}
+</div></main>

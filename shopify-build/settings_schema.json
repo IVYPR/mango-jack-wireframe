@@ -1,0 +1,2 @@
+[{"name":"theme_info","theme_name":"Mango Jack (IVY)","theme_version":"1.0.0","theme_author":"IVY PR","theme_documentation_url":"https://mangojack.com.au","theme_support_url":"https://mangojack.com.au"},
+ {"name":"Brand","settings":[{"type":"image_picker","id":"favicon","label":"Favicon"},{"type":"checkbox","id":"show_our_story","label":"Show Our story links","info":"Turn on once an Our story page (handle our-story) exists.","default":false}]}]
