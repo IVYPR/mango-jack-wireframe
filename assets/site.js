@@ -87,6 +87,302 @@
       "fabric": "Reg Fit Tee, 100% cotton 195gsm"
     },
     {
+      "id": "outline-logo-regfit-tee-white",
+      "name": "MJ Outline Logo RegFit Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/outline-logo-regfit-tee-white-front.jpg",
+          "back": "assets/products/outline-logo-regfit-tee-white-back.jpg"
+        }
+      ],
+      "price": 54.99,
+      "stock": {
+        "White": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "A clean, easy-wearing design made to pair effortlessly with your favourite shorts or boardies. Featuring a simple outline logo, the understated design makes it an easy choice for everyday wear without losing that relaxed saltwater feel.",
+      "fabric": "Reg Fit Tee, 100% cotton 195gsm",
+      "group": "outline-logo-regfit-tee"
+    },
+    {
+      "id": "outline-logo-regfit-tee-navy",
+      "name": "MJ Outline Logo RegFit Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/outline-logo-regfit-tee-navy-front.jpg",
+          "back": "assets/products/outline-logo-regfit-tee-navy-back.jpg"
+        }
+      ],
+      "price": 54.99,
+      "stock": {
+        "Navy": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "A clean, easy-wearing design made to pair effortlessly with your favourite shorts or boardies. Featuring a simple outline logo, the understated design makes it an easy choice for everyday wear without losing that relaxed saltwater feel.",
+      "fabric": "Reg Fit Tee, 100% cotton 195gsm",
+      "group": "outline-logo-regfit-tee"
+    },
+    {
+      "id": "marlin-compass-oversize-tee-white",
+      "name": "Marlin Compass Oversize Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/marlin-compass-oversize-tee-white-front.jpg",
+          "back": "assets/products/marlin-compass-oversize-tee-white-back.jpg"
+        }
+      ],
+      "price": 69.99,
+      "stock": {
+        "White": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "This tee features a bold marlin graphic combined with a compass design and well-connected typography to evoke a strong offshore-inspired sense of adventure and angling excitement.",
+      "fabric": "Oversized Tee, 63% cotton 37% polyester 225gsm",
+      "group": "marlin-compass-oversize-tee"
+    },
+    {
+      "id": "marlin-compass-oversize-tee-navy",
+      "name": "Marlin Compass Oversize Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/marlin-compass-oversize-tee-navy-front.jpg",
+          "back": "assets/products/marlin-compass-oversize-tee-navy-back.jpg"
+        }
+      ],
+      "price": 69.99,
+      "stock": {
+        "Navy": {
+          "XS": false,
+          "S": true,
+          "M": true,
+          "L": true,
+          "XL": true,
+          "2XL": true,
+          "3XL": true,
+          "4XL": false,
+          "5XL": false
+        }
+      },
+      "desc": "This tee features a bold marlin graphic combined with a compass design and well-connected typography to evoke a strong offshore-inspired sense of adventure and angling excitement.",
+      "fabric": "Oversized Tee, 63% cotton 37% polyester 225gsm",
+      "group": "marlin-compass-oversize-tee"
+    },
+    {
+      "id": "kids-crabby-tee",
+      "name": "MJ Crabby Kids Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "Azure Blue",
+          "front": "assets/products/kids-crabby-tee-azure-front.jpg",
+          "back": "assets/products/kids-crabby-tee-azure-back.jpg"
+        }
+      ],
+      "price": 54.99,
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y",
+        "12Y",
+        "14Y",
+        "16Y"
+      ],
+      "stock": {
+        "Azure Blue": {
+          "4Y": true,
+          "6Y": true,
+          "8Y": true,
+          "10Y": true,
+          "12Y": true,
+          "14Y": false,
+          "16Y": false
+        }
+      },
+      "desc": "This tee design features everyone's favourite crustacean, the mighty mud crab, and has been arranged in a playful yet stylish print for kids who are living a life well fished.",
+      "fabric": "Youth Tee, 100% cotton 195gsm",
+      "fit": "Kids"
+    },
+    {
+      "id": "kids-gold-outline-tee",
+      "name": "MJ Kids Gold Outline Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/kids-gold-outline-tee-navy-front.jpg",
+          "back": "assets/products/kids-gold-outline-tee-navy-back.jpg"
+        }
+      ],
+      "price": 54.99,
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y",
+        "12Y",
+        "14Y",
+        "16Y"
+      ],
+      "stock": {
+        "Navy": {
+          "4Y": true,
+          "6Y": true,
+          "8Y": true,
+          "10Y": true,
+          "12Y": true,
+          "14Y": false,
+          "16Y": false
+        }
+      },
+      "desc": "A clean, easy-wearing design made to pair effortlessly with your favourite shorts or boardies. Featuring a simple outline logo, the understated design makes it an easy choice for everyday wear without losing that relaxed saltwater feel.",
+      "fabric": "Youth Tee, 100% cotton 195gsm",
+      "fit": "Kids"
+    },
+    {
+      "id": "kids-ruby-bubble-tee",
+      "name": "MJ Kids Ruby Bubble Tee",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/kids-ruby-bubble-tee-white-front.jpg",
+          "back": "assets/products/kids-ruby-bubble-tee-white-back.jpg"
+        }
+      ],
+      "price": 54.99,
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y",
+        "12Y",
+        "14Y",
+        "16Y"
+      ],
+      "stock": {
+        "White": {
+          "4Y": true,
+          "6Y": true,
+          "8Y": true,
+          "10Y": true,
+          "12Y": true,
+          "14Y": false,
+          "16Y": false
+        }
+      },
+      "desc": "This design is a throwback to the original kids design that kicked things off for us back in 2012 and was one of our fan favourite prints. This tee is a perfect blend of youthful versatility, playful colour and durability.",
+      "fabric": "Youth Tee, 100% cotton 195gsm",
+      "fit": "Kids"
+    },
+    {
+      "id": "kids-ruby-bubble-rashie",
+      "name": "MJ Kids Ruby Bubble Rashie",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/kids-ruby-bubble-rashie-white-front.jpg",
+          "back": "assets/products/kids-ruby-bubble-rashie-white-back.jpg"
+        }
+      ],
+      "price": 64.99,
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y",
+        "12Y",
+        "14Y",
+        "16Y"
+      ],
+      "stock": {
+        "White": {
+          "4Y": true,
+          "6Y": true,
+          "8Y": true,
+          "10Y": true,
+          "12Y": true,
+          "14Y": false,
+          "16Y": false
+        }
+      },
+      "desc": "This design is a throwback to the original kids design that kicked things off for us back in 2012 and was one of our fan favourite prints. Our rashie is perfect for the active kid needing a durable but stylish rashie to get wet and live a life well fished.",
+      "fabric": "Youth Rashie, 83% polyester 17% spandex 230gsm",
+      "fit": "Kids"
+    },
+    {
+      "id": "kids-crabby-rashie",
+      "name": "MJ Crabby Kids Rashie",
+      "cat": "tees",
+      "colours": [
+        {
+          "name": "Navy",
+          "front": "assets/products/kids-crabby-rashie-navy-front.jpg",
+          "back": "assets/products/kids-crabby-rashie-navy-back.jpg"
+        }
+      ],
+      "price": 64.99,
+      "sizes": [
+        "4Y",
+        "6Y",
+        "8Y",
+        "10Y",
+        "12Y",
+        "14Y",
+        "16Y"
+      ],
+      "stock": {
+        "Navy": {
+          "4Y": false,
+          "6Y": false,
+          "8Y": true,
+          "10Y": true,
+          "12Y": true,
+          "14Y": false,
+          "16Y": false
+        }
+      },
+      "desc": "This design features everyone's favourite crustacean, the mighty mud crab, and has been arranged in a playful yet stylish print for kids who are living a life well fished. Our rashie is perfect for the active kid needing a durable but stylish rashie to get wet and live a life well fished.",
+      "fabric": "Youth Rashie, 83% polyester 17% spandex 230gsm",
+      "fit": "Kids"
+    },
+    {
       "id": "broadwater-cord-short-beige",
       "name": "MJ Broadwater Cord Short",
       "cat": "shorts",
@@ -241,6 +537,48 @@
       "desc": "Our Dad caps feature a clean and understated embroidered MJ logo design and has the versatility for everyday wear without losing the relaxed saltwater feel.",
       "fit": "Men's",
       "group": "dad-cap"
+    },
+    {
+      "id": "ladies-cap-pink",
+      "name": "MJ Ladies Pink Cap",
+      "cat": "headwear",
+      "colours": [
+        {
+          "name": "Pink",
+          "front": "assets/products/ladies-cap-pink-front.jpg",
+          "back": "assets/products/ladies-cap-pink-back.jpg"
+        }
+      ],
+      "price": 49.99,
+      "stock": {
+        "Pink": {
+          "One size": true
+        }
+      },
+      "desc": "Our Ladies caps feature a clean and understated embroidered MJ logo design and has the versatility for everyday wear without losing the relaxed saltwater feel.",
+      "fit": "Ladies'",
+      "group": "ladies-cap"
+    },
+    {
+      "id": "ladies-cap-white",
+      "name": "MJ Ladies White Cap",
+      "cat": "headwear",
+      "colours": [
+        {
+          "name": "White",
+          "front": "assets/products/ladies-cap-white-front.jpg",
+          "back": "assets/products/ladies-cap-white-back.jpg"
+        }
+      ],
+      "price": 49.99,
+      "stock": {
+        "White": {
+          "One size": true
+        }
+      },
+      "desc": "Our Ladies caps feature a clean and understated embroidered MJ logo design and has the versatility for everyday wear without losing the relaxed saltwater feel.",
+      "fit": "Ladies'",
+      "group": "ladies-cap"
     },
     {
       "id": "tournament-button-up-ripstop-navy",
@@ -536,7 +874,7 @@
   const money = (n) => '$' + n.toFixed(2);
   const priceText = (p) => p.price ? money(p.price) : '[$PRICE]';
   const soldOut = (p) => !!p.stock && Object.values(p.stock).every((c) => Object.values(c).every((v) => !v));
-  const SWATCH = { Beige: '#d8cbb2', Navy: '#1f2a44', Salmon: '#e19a87', 'Sky Blue': '#5b93e2', White: '#f4f1e8' };
+  const SWATCH = { Pink: '#f2b8c6', 'Azure Blue': '#3f7fc4', Beige: '#d8cbb2', Navy: '#1f2a44', Salmon: '#e19a87', 'Sky Blue': '#5b93e2', White: '#f4f1e8' };
   const siblings = (p) => p.group ? PRODUCTS.filter((x) => x.group === p.group) : [p];
   const swatches = (p) => p.group ? `<div class="swatches" role="group" aria-label="Colour">${siblings(p).map((s) => `<button type="button" class="swatch" data-to="${s.id}" aria-pressed="${s.id === p.id}" aria-label="${esc(s.colours[0].name)}" title="${esc(s.colours[0].name)}" style="--sw:${SWATCH[s.colours[0].name] || '#ccc'}"></button>`).join('')}</div>` : '';
   const tile = (p) => {

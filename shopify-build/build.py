@@ -41,6 +41,7 @@ MAP={'murray-cod-fresh-tee':'murray-cod-fresh-tee','sand-whiting-tee':'sand-whit
  'dad-cap-beige':'mj-beige-dad-cap','dad-cap-sky-blue':'mj-sky-blue-dad-cap','dad-cap-navy':'mj-navy-dad-cap',
  'tournament-button-up-ripstop-navy':'mj-tournament-button-up-ripstop','tournament-button-up-ripstop-beige':'mj-tournament-button-up-ripstop','tournament-button-up-cotton-white':'mj-tournament-button-up-cotton','tournament-button-up-cotton-navy':'mj-tournament-button-up-cotton',
  'gold-outline-ls-sun-shirt':'mj-gold-outline-ls-sun-shirt','ruby-outline-ls-sun-shirt':'mj-ruby-outline-ls-sun-shirt',
+ 'outline-logo-regfit-tee-white':'mj-outline-logo-regfit-tee','outline-logo-regfit-tee-navy':'mj-outline-logo-regfit-tee','marlin-compass-oversize-tee-white':'marlin-compass-oversize-tee','marlin-compass-oversize-tee-navy':'marlin-compass-oversize-tee','ladies-cap-pink':'mj-ladies-pink-cap','ladies-cap-white':'mj-ladies-white-cap','kids-crabby-tee':'mj-crabby-kids-tee','kids-gold-outline-tee':'mj-kids-gold-outline-tee','kids-ruby-bubble-tee':'mj-kids-ruby-bubble-tee','kids-ruby-bubble-rashie':'mj-kids-ruby-bubble-rashie','kids-crabby-rashie':'mj-crabby-kids-rashie',
  'protect-flex-game-boat-hoodie':'mj-protect-flex-game-boat-hoodie','kids-crabby-ls-sun-shirt':'mj-kids-crabby-ls-sun-shirt'}
 json.dump(MAP, open('/home/claude/mj-theme-build/map.json','w'), indent=1)
 merge = r'''
