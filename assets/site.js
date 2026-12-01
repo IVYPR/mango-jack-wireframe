@@ -478,6 +478,7 @@
     { img: 'assets/looks/murray-cod-laughing-navy-cord.jpg', items: [['murray-cod-fresh-tee', 'White'], ['broadwater-cord-short-navy', 'Navy']] },
     { img: 'assets/looks/murray-cod-tee-line.jpg', items: [['murray-cod-fresh-tee', 'White']] },
     { img: 'assets/looks/sand-whiting-tee-line.jpg', items: [['sand-whiting-tee', 'Beige']] },
+    { img: 'assets/looks/salmon-cord-dunes-beach.jpg', items: [['broadwater-cord-short-salmon', 'Salmon']] },
     { img: 'assets/looks/fish-tees-line.jpg', items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },
   ];
   // Looks for a product, matching colour first
