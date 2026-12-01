@@ -13,7 +13,7 @@
 {%- if template.name == 'product' %}<meta property="og:type" content="product"><meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">{% else %}<meta property="og:type" content="website"><meta property="og:image" content="https:{{ 'hero.jpg' | asset_url }}">{% endif %}
 {{ 'site.css' | asset_url | stylesheet_tag }}
 <script>
-window.MJ_STORY = {% if pages["our-story"].id %}true{% else %}false{% endif %};
+window.MJ_STORY = {{ settings.show_our_story | json }};
 window.MJ_A = "{{ 'site.css' | asset_url | split: 'site.css' | first }}";
 {%- assign mj_handles = '__HANDLES__' | split: ',' %}
 window.MJ_SHOP = {
