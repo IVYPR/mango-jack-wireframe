@@ -180,8 +180,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-marlin-compass-oversize-tee-navy-front.jpg"),
-          "back": (MJ_A+"p-marlin-compass-oversize-tee-navy-back.jpg")
+          "front": (MJ_A+"p-marlin-compass-oversize-tee-navy-front-v2.jpg"),
+          "back": (MJ_A+"p-marlin-compass-oversize-tee-navy-back-v2.jpg")
         }
       ],
       "price": 69.99,
