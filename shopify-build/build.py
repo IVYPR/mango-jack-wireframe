@@ -44,38 +44,78 @@ MAP={'murray-cod-fresh-tee':'murray-cod-fresh-tee','sand-whiting-tee':'sand-whit
  'outline-logo-regfit-tee-white':'mj-outline-logo-regfit-tee','outline-logo-regfit-tee-navy':'mj-outline-logo-regfit-tee','marlin-compass-oversize-tee-white':'marlin-compass-oversize-tee','marlin-compass-oversize-tee-navy':'marlin-compass-oversize-tee','ladies-cap-pink':'mj-ladies-pink-cap','ladies-cap-white':'mj-ladies-white-cap','kids-crabby-tee':'mj-crabby-kids-tee','kids-gold-outline-tee':'mj-kids-gold-outline-tee','kids-ruby-bubble-tee':'mj-kids-ruby-bubble-tee','kids-ruby-bubble-rashie':'mj-kids-ruby-bubble-rashie','kids-crabby-rashie':'mj-crabby-kids-rashie',
  'protect-flex-game-boat-hoodie':'mj-protect-flex-game-boat-hoodie','kids-crabby-ls-sun-shirt':'mj-kids-crabby-ls-sun-shirt'}
 json.dump(MAP, open('/home/claude/mj-theme-build/map.json','w'), indent=1)
+EXTRA={'mj-ls-button-up-nbp-cotton':{'white':'tournament-button-up-cotton-white'},'mj-terry-towel-short':{'navy':'terry-towel-short-navy'},
+ 'noosa-north-reef-tee-1':{'white':'noosa-north-reef-tee-white'},'mj-offshore-fishing-club-tee':{'navy':'offshore-fishing-club-tee-navy'},
+ 'mj-large-outline-regfit-tee':{'white':'large-outline-regfit-tee-white'},'sand-whiting-ghost-tee-youth':{'beige':'kids-sand-whiting-tee-cream'},
+ 'mj-ladies-fitted-tee':{'white':'ladies-fitted-tee-white'},'mj-outline-logo-oversized-tee':{'white':'outline-logo-oversized-tee-white','navy':'outline-logo-oversized-tee-navy'},
+ 'mj-tournament-button-up-ripstop':{'white':'tournament-button-up-ripstop-white'},'mj-sky-blue-dad-cap':{'sky blue':'dad-cap-sky-blue'},'mj-navy-dad-cap':{'navy':'dad-cap-navy'}}
+
 merge = r'''
-  // ---- Shopify live data: price, stock and variant ids by handle ----
+  // ---- Catalogue comes straight from Shopify; our photography and copy overlay it ----
   const MJ_HANDLE = %s;
+  const MJ_EXTRA = %s;
   const SIZE_NORM = { Small: 'S', Medium: 'M', Large: 'L', 'Extra Large': 'XL' };
+  const CAT_OF = { shirts: 'tees', shorts: 'shorts', 'fishing-shirts': 'fishing', headwear: 'headwear' };
   const SHOP = window.MJ_SHOP || {};
-  const VARIANTS = {};
-  for (let i = PRODUCTS.length - 1; i >= 0; i--) {
-    const p = PRODUCTS[i]; const s = SHOP[MJ_HANDLE[p.id]];
-    if (!s) { PRODUCTS.splice(i, 1); continue; }
-    p.handle = MJ_HANDLE[p.id]; p.price = s.price / 100;
-    const ci = s.options.findIndex((o) => /colou?r/i.test(o)); const si = s.options.findIndex((o) => /size/i.test(o));
-    p.stock = {}; p.vid = {};
+  const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const ph = (title, colour) => {
+    const t = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#f2f0eb"/><text x="500" y="470" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#1f2a44">${t(title)}</text><text x="500" y="520" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#6e6e6e">${t(colour)} · Photo coming soon</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  };
+  // Overlay from the approved staging catalogue, keyed by Shopify handle and colour
+  const OVER = {}; const TRANS = {}; const ORDER = [];
+  for (const p of PRODUCTS) {
+    const h = MJ_HANDLE[p.id]; if (!h) continue;
     for (const c of p.colours) {
-      p.stock[c.name] = {}; p.vid[c.name] = {};
-      for (const v of s.variants) {
-        if (ci > -1 && String(v.o[ci]).toLowerCase() !== c.name.toLowerCase()) continue;
-        const size = si > -1 ? (SIZE_NORM[v.o[si]] || v.o[si]) : 'One size';
-        p.stock[c.name][size] = !!v.a; p.vid[c.name][size] = v.id;
-        VARIANTS[v.id] = { id: p.id, colour: c.name, size };
-      }
-      if (!Object.keys(p.vid[c.name]).length) { delete p.stock[c.name]; delete p.vid[c.name]; }
+      const k = h + '|' + c.name.toLowerCase();
+      OVER[k] = { front: c.front, back: c.back, desc: p.desc, fabric: p.fabric, fit: p.fit, tag: p.tag, group: p.group };
+      if (!ORDER.includes(h)) ORDER.push(h);
     }
-    p.colours = p.colours.filter((c) => p.vid[c.name]);
-    if (!p.colours.length) PRODUCTS.splice(i, 1);
+    TRANS[p.id] = h + '--' + slug(p.colours[0].name);
   }
+  for (const [h, cols] of Object.entries(MJ_EXTRA)) for (const [c, file] of Object.entries(cols)) {
+    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front.jpg', back: MJ_A + 'p-' + file + '-back.jpg' };
+  }
+  PRODUCTS.splice(0);
+  const VARIANTS = {};
+  const handles = ORDER.filter((h) => SHOP[h]).concat(Object.keys(SHOP).filter((h) => !ORDER.includes(h)));
+  for (const h of handles) {
+    const s = SHOP[h];
+    const ci = s.options.findIndex((o) => /colou?r/i.test(o)); const si = s.options.findIndex((o) => /size/i.test(o));
+    const cats = (s.cols || []).map((c) => CAT_OF[c]).filter(Boolean);
+    const guess = /short/i.test(s.type) ? 'shorts' : /cap|hat/i.test(s.type + ' ' + s.title) ? 'headwear' : /button|polo|hoodie|sun shirt/i.test(s.type + ' ' + s.title) ? 'fishing' : 'tees';
+    const cat = ['fishing', 'shorts', 'headwear', 'tees'].find((c) => cats.includes(c)) || guess;
+    const colourNames = ci > -1 ? [...new Set(s.variants.map((v) => v.o[ci]))] : [(s.title.split(' - ')[1] || 'One colour').trim()];
+    for (const col of colourNames) {
+      const o = OVER[h + '|' + col.toLowerCase()] || {};
+      const vs = s.variants.filter((v) => ci < 0 || v.o[ci] === col);
+      const stock = {}; const vid = {};
+      for (const v of vs) { const size = si > -1 ? (SIZE_NORM[v.o[si]] || v.o[si]) : 'One size'; stock[size] = !!v.a; vid[size] = v.id; VARIANTS[v.id] = { id: h + '--' + slug(col), colour: col, size }; }
+      const sizes = Object.keys(vid);
+      PRODUCTS.push({
+        id: h + '--' + slug(col), handle: h, name: s.title.replace(/\s+/g, ' ').trim(), cat, cats,
+        colours: [{ name: col, front: o.front || ph(s.title, col), back: o.back || ph(s.title, col) }],
+        price: s.price / 100, sizes, stock: { [col]: stock }, vid: { [col]: vid },
+        desc: o.desc || s.desc || '', fabric: o.fabric,
+        fit: o.fit || (sizes.some((z) => /\dY$/.test(z)) ? 'Kids' : /ladies/i.test(s.title) ? "Ladies'" : undefined),
+        tag: o.tag, group: colourNames.length > 1 ? h : o.group,
+      });
+    }
+  }
+  const MJ_IN = (p, c) => (p.cats && p.cats.length ? p.cats : []).includes(c);
+  window.MJ_IN = MJ_IN;
   const purl = (id) => { const p = PRODUCTS.find((x) => x.id === id); if (!p) return '/collections/all'; const twins = PRODUCTS.filter((x) => x.handle === p.handle).length > 1; return '/products/' + p.handle + (twins ? '?colour=' + encodeURIComponent(p.colours[0].name) : ''); };
   const pdpId = () => { const h = window.MJ_PDP; const col = new URLSearchParams(location.search).get('colour'); const c = PRODUCTS.filter((x) => x.handle === h); return ((col && c.find((x) => x.colours.some((k) => k.name === col))) || c[0] || {}).id; };
-''' % json.dumps(MAP)
+''' % (json.dumps(MAP), json.dumps(EXTRA))
 # insert merge right after PRODUCTS array closes
 pe = js.index('\n  ];', js.index('const PRODUCTS = ['))+5
 js = js[:pe] + merge + js[pe:]
-js = js.replace("window.MJ = { PRODUCTS,", "window.MJ = { purl, pdpId, VARIANTS, PRODUCTS,")
+# translate LOOKS ids and switch category filters to multi-category
+la = js.index('const LOOKS = [', pe); lb = js.index('\n  ];', la) + 5
+js = js[:lb] + "\n  for (let i = LOOKS.length - 1; i >= 0; i--) { const l = LOOKS[i]; l.items = l.items.map(([id, c]) => [TRANS[id] || id, c]).filter(([id]) => PRODUCTS.some((p) => p.id === id)); if (!l.items.length) LOOKS.splice(i, 1); }\n" + js[lb:]
+js = re.sub(r"\((\w)\) => \1\.cat === (c|cat|'tees'|p\.cat)\b", lambda m: f"({m.group(1)}) => MJ_IN({m.group(1)}, {m.group(2)})", js)
+js = js.replace("window.MJ = { PRODUCTS,", "window.MJ = { IN: MJ_IN, purl, pdpId, VARIANTS, PRODUCTS,")
 # Bag -> Shopify cart
 b0=js.index('  // Bag, remembered between pages'); b1=js.index('  // Shared size picker')
 cart = r'''  // Bag: the real Shopify cart
@@ -133,6 +173,7 @@ def wrap_scripts(scripts):
     out=''
     for s in scripts:
         s=links(s, 'page'); s=js_paths(s)
+        s=re.sub(r"\((\w)\) => \1\.cat === (c|cat|'tees'|p\.cat)\b", lambda m: f"({m.group(1)}) => MJ.IN({m.group(1)}, {m.group(2)})", s)
         out+="<script>\ndocument.addEventListener('DOMContentLoaded', () => {\n"+s+"\n});\n</script>\n"
     return out
 def tmpl(name, main, scripts, hero, pre=''):
@@ -155,7 +196,7 @@ s=[x.replace("PRODUCTS.find((x) => x.id === location.hash.slice(1)) || PRODUCTS.
    for x in s]
 fallback = open('/home/claude/mj-theme-build/pdp_fallback.liquid').read()
 main=html_paths(links(m))
-body=("{%- assign mj_ids = '"+','.join(sorted(set(MAP.values())))+"' | split: ',' -%}\n{%- if mj_ids contains product.handle -%}\n<script>window.MJ_PDP = {{ product.handle | json }};</script>\n"
+body=("{%- assign mj_ids = '"+','.join(sorted(set(MAP.values())))+"' | split: ',' -%}\n{%- if true -%}\n<script>window.MJ_PDP = {{ product.handle | json }};</script>\n"
       +main+'\n'+wrap_scripts(s)+"{%- else -%}\n"+fallback+"\n{%- endif -%}\n")
 open(f'{OUT}/templates/product.liquid','w').write(body)
 m,s,h=part('about.html'); tmpl('page.our-story.liquid',m,s,h)
