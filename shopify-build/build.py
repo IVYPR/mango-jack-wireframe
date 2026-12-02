@@ -115,7 +115,7 @@ js = js[:pe] + merge + js[pe:]
 la = js.index('const LOOKS = [', pe); lb = js.index('\n  ];', la) + 5
 js = js[:lb] + "\n  for (let i = LOOKS.length - 1; i >= 0; i--) { const l = LOOKS[i]; l.items = l.items.map(([id, c]) => [TRANS[id] || id, c]).filter(([id]) => PRODUCTS.some((p) => p.id === id)); if (!l.items.length) LOOKS.splice(i, 1); }\n" + js[lb:]
 js = re.sub(r"\((\w)\) => \1\.cat === (c|cat|'tees'|p\.cat)\b", lambda m: f"({m.group(1)}) => MJ_IN({m.group(1)}, {m.group(2)})", js)
-js = js.replace("window.MJ = { PRODUCTS,", "window.MJ = { IN: MJ_IN, purl, pdpId, VARIANTS, PRODUCTS,")
+js = js.replace("window.MJ = { PRODUCTS,", "window.MJ = { IN: MJ_IN, TRANS, purl, pdpId, VARIANTS, PRODUCTS,")
 # Bag -> Shopify cart
 b0=js.index('  // Bag, remembered between pages'); b1=js.index('  // Shared size picker')
 cart = r'''  // Bag: the real Shopify cart
@@ -182,7 +182,11 @@ def tmpl(name, main, scripts, hero, pre=''):
     # Liquid: hero flag passed via a capture the layout reads
     open(f'{OUT}/templates/{name}','w').write(body)
 
-m,s,h=part('index.html'); tmpl('index.liquid',m,s,h)
+m,s,h=part('index.html')
+s=[x.replace("pick.map((id) => PRODUCTS.find((p) => p.id === id))","pick.map((id) => PRODUCTS.find((p) => p.id === (MJ.TRANS[id] || id))).filter(Boolean)")
+     .replace("const byId = (id) => PRODUCTS.find((p) => p.id === id);","const byId = (id) => PRODUCTS.find((p) => p.id === id);\n  const loose = (id) => byId(MJ.TRANS[id] || id) || PRODUCTS.find((p) => MJ.IN(p, /cap/.test(id) ? 'headwear' : /cord-short/.test(id) ? 'shorts' : 'tees'));\n  OUTFITS.forEach((o) => { o.items = o.items.map((id) => loose(id).id); });") for x in s]
+assert any('loose(id).id' in x for x in s) and any('MJ.TRANS[id]' in x for x in s)
+tmpl('index.liquid',m,s,h)
 m,s,h=part('shop.html')
 s=[x.replace("const h = location.hash.slice(1);","const h = location.hash.slice(1) || window.MJ_CAT || '';") for x in s]
 tmpl('collection.liquid',m,s,h, pre="{%- liquid\n  case collection.handle\n    when 'fishing-shirts', 'mens-fishing-shirts' \n      assign mj_cat = 'fishing'\n    when 'shirts', 'mens-t-shirts', 'womens-tees'\n      assign mj_cat = 'tees'\n    when 'shorts', 'mens-shorts'\n      assign mj_cat = 'shorts'\n    when 'headwear'\n      assign mj_cat = 'headwear'\n  endcase\n-%}\n<script>window.MJ_CAT = {{ mj_cat | json }};</script>\n")
