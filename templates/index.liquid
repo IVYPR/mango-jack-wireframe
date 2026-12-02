@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('homeIndex').innerHTML = indexList('');
   const pick = ['mangrove-jack-tee', 'broadwater-cord-short-navy', 'dad-cap-beige', 'sand-whiting-tee'];
   const showNew = (c) => {
-    const list = c === 'all' ? pick.map((id) => PRODUCTS.find((p) => p.id === id)) : PRODUCTS.filter((p) => MJ.IN(p, c)).slice(0, 4);
+    const list = c === 'all' ? pick.map((id) => PRODUCTS.find((p) => p.id === (MJ.TRANS[id] || id))).filter(Boolean) : PRODUCTS.filter((p) => MJ.IN(p, c)).slice(0, 4);
     document.getElementById('newIn').innerHTML = list.length ? list.map(tile).join('') : `
       <div class="ptile soon"><div class="pimg"><img src="${MJ_A}boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div>
         <div class="pmeta"><span class="pname">Fishing Shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
@@ -97,6 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const SIZE_LIST = { tees: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], shorts: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], headwear: ['One size'], fishing: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] };
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
+  const loose = (id) => byId(MJ.TRANS[id] || id) || PRODUCTS.find((p) => MJ.IN(p, /cap/.test(id) ? 'headwear' : /cord-short/.test(id) ? 'shorts' : 'tees'));
+  OUTFITS.forEach((o) => { o.items = o.items.map((id) => loose(id).id); });
   let oi = 0, cur = [], sizes = [];
   const sizeOpts = (p) => {
     const st = (p.stock && p.stock[p.colours[0].name]) || {};

@@ -956,7 +956,7 @@
   const count = (c) => PRODUCTS.filter((p) => MJ_IN(p, c)).length;
   const indexList = (closeAttr) => ['tees', 'shorts', 'fishing', 'headwear'].map((c) =>
     `<a href="/collections/all#${c}"${closeAttr}>${CAT_LONG[c]}<small>${count(c) || 'Soon'}</small></a>`).join('');
-  window.MJ = { IN: MJ_IN, purl, pdpId, VARIANTS, PRODUCTS, CATS, CAT_LONG, esc, tile, indexList, money, priceText, LOOKS, looksFor, lookTile, siblings, SWATCH };
+  window.MJ = { IN: MJ_IN, TRANS, purl, pdpId, VARIANTS, PRODUCTS, CATS, CAT_LONG, esc, tile, indexList, money, priceText, LOOKS, looksFor, lookTile, siblings, SWATCH };
 
   let header = `
   <header class="site" id="hdr">
