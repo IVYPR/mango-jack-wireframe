@@ -1,5 +1,5 @@
 {%- assign mj_ids = 'mangrove-jack-assassin-tee,marlin-compass-oversize-tee,mj-beige-dad-cap,mj-broadwater-cord-short,mj-crabby-kids-rashie,mj-crabby-kids-tee,mj-gold-outline-ls-sun-shirt,mj-kids-crabby-ls-sun-shirt,mj-kids-gold-outline-tee,mj-kids-ruby-bubble-rashie,mj-kids-ruby-bubble-tee,mj-ladies-pink-cap,mj-ladies-white-cap,mj-navy-dad-cap,mj-outline-logo-regfit-tee,mj-protect-flex-game-boat-hoodie,mj-ruby-outline-ls-sun-shirt,mj-sky-blue-dad-cap,mj-tournament-button-up-cotton,mj-tournament-button-up-ripstop,murray-cod-fresh-tee,sand-whiting-ghost-tee-1' | split: ',' -%}
-{%- if mj_ids contains product.handle -%}
+{%- if true -%}
 <script>window.MJ_PDP = {{ product.handle | json }};</script>
 <main id="main">
   <div class="wrap pdp-page" style="position:relative">
@@ -83,8 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('colName').textContent = colour;
     drawSizes();
 
-    const others = ['tees', 'shorts', 'headwear'].filter((c) => c !== p.cat).map((c) => PRODUCTS.find((x) => x.cat === c));
-    const same = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 2);
+    const others = ['tees', 'shorts', 'headwear'].filter((c) => c !== p.cat).map((c) => PRODUCTS.find((x) => MJ.IN(x, c)));
+    const same = PRODUCTS.filter((x) => MJ.IN(x, p.cat) && x.id !== p.id).slice(0, 2);
     document.getElementById('related').innerHTML = others.concat(same).slice(0, 4).map(tile).join('');
   };
 

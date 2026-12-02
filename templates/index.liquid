@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('homeIndex').innerHTML = indexList('');
   const pick = ['mangrove-jack-tee', 'broadwater-cord-short-navy', 'dad-cap-beige', 'sand-whiting-tee'];
   const showNew = (c) => {
-    const list = c === 'all' ? pick.map((id) => PRODUCTS.find((p) => p.id === id)) : PRODUCTS.filter((p) => p.cat === c).slice(0, 4);
+    const list = c === 'all' ? pick.map((id) => PRODUCTS.find((p) => p.id === id)) : PRODUCTS.filter((p) => MJ.IN(p, c)).slice(0, 4);
     document.getElementById('newIn').innerHTML = list.length ? list.map(tile).join('') : `
       <div class="ptile soon"><div class="pimg"><img src="${MJ_A}boat-shirt.jpg" alt="Mango Jack fishing shirt on the water" loading="lazy"><span class="ptag">Coming soon</span></div>
         <div class="pmeta"><span class="pname">Fishing Shirts</span></div><div class="pcols">Long sleeve sun protection, landing soon</div></div>`;
