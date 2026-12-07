@@ -822,6 +822,7 @@
   ];
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: 'assets/looks/kids-crab-tee-driftwood-balance.jpg', items: [['kids-crabby-tee', 'Azure Blue']] },
     { img: 'assets/looks/ladies-navy-cord-riverbank.jpg', items: [['mj-broadwater-ladies-cord-short--navy', 'Navy']] },
     { img: 'assets/looks/dad-cap-sky-blue-riverbank-hug.jpg', items: [['dad-cap-sky-blue', 'Sky Blue']] },
     { img: 'assets/looks/marlin-navy-riverbank-log.jpg', items: [['marlin-compass-oversize-tee-navy', 'Navy']] },
