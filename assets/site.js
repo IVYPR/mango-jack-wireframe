@@ -929,7 +929,7 @@
           <nav class="index" aria-label="Shop categories">${indexList('')}<a href="shop.html">Shop all<small>${PRODUCTS.length}</small></a></nav>
           <p class="only-sm" style="gap:22px;margin-top:18px"><a class="navlink" href="about.html">Our story</a><a class="navlink" href="contact.html">Contact</a><button class="navlink" type="button" id="searchBtn2">Search</button></p>
         </div>
-        <a href="shop.html" class="media"><img class="bg" src="assets/kids-beach.jpg" alt="" loading="lazy"></a>
+        <a href="shop.html" class="media"><img class="bg" src="assets/shop-all-banner.jpg" alt="" loading="lazy"></a>
       </div>
     </div>
     <div class="search" id="search">
