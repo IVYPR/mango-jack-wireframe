@@ -7,7 +7,7 @@ for d in ['layout','templates','templates/customers','sections','snippets','asse
 # ---------- assets (flat) ----------
 def flat(rel):  # assets/products/x.jpg -> p-x.jpg
     rel=rel[len('assets/'):]
-    if rel.startswith('products/'): return 'p-'+rel[9:]
+    if rel.startswith('products/'): return 'p-'+rel[9:].replace('.jpg','-v3.jpg')
     if rel.startswith('looks/'): return 'l-'+rel[6:]
     if rel.startswith('film/'): return rel[5:]
     return rel
@@ -44,7 +44,7 @@ MAP={'murray-cod-fresh-tee':'murray-cod-fresh-tee','sand-whiting-tee':'sand-whit
  'outline-logo-regfit-tee-white':'mj-outline-logo-regfit-tee','outline-logo-regfit-tee-navy':'mj-outline-logo-regfit-tee','marlin-compass-oversize-tee-white':'marlin-compass-oversize-tee','marlin-compass-oversize-tee-navy':'marlin-compass-oversize-tee','ladies-cap-pink':'mj-ladies-pink-cap','ladies-cap-white':'mj-ladies-white-cap','kids-crabby-tee':'mj-crabby-kids-tee','kids-gold-outline-tee':'mj-kids-gold-outline-tee','kids-ruby-bubble-tee':'mj-kids-ruby-bubble-tee','kids-ruby-bubble-rashie':'mj-kids-ruby-bubble-rashie','kids-crabby-rashie':'mj-crabby-kids-rashie',
  'protect-flex-game-boat-hoodie':'mj-protect-flex-game-boat-hoodie','kids-crabby-ls-sun-shirt':'mj-kids-crabby-ls-sun-shirt'}
 json.dump(MAP, open('/home/claude/mj-theme-build/map.json','w'), indent=1)
-EXTRA={'mj-ls-button-up-nbp-cotton':{'white':'tournament-button-up-cotton-white'},'mj-terry-towel-short':{'navy':'terry-towel-short-navy'},
+EXTRA={'mj-ls-button-up-nbp-cotton':{'white':'ls-button-up-nbp-cotton-white'},'mj-broadwater-ladies-cord-short':{'beige':'ladies-broadwater-cord-short-beige','navy':'ladies-broadwater-cord-short-navy','salmon':'ladies-broadwater-cord-short-salmon'},'mj-striped-trucker-cap-navy-ruby':{'navy/ruby':'striped-trucker-cap-navy-ruby','navy-ruby':'striped-trucker-cap-navy-ruby','one colour':'striped-trucker-cap-navy-ruby'},'mj-striped-trucker-cap-navy-ruby-copy':{'orange/grey':'striped-trucker-cap-orange-grey','orange-grey':'striped-trucker-cap-orange-grey','one colour':'striped-trucker-cap-orange-grey'},'land-rover-beach-oversize-tee-1':{'white':'land-rover-beach-oversize-tee-white'},'coral-trout-tournament-tee':{'white':'coral-trout-tournament-tee-white'},'mango-jack-assassin-tee-youth':{'white':'mangrove-jack-assassin-tee-youth-white'},'mj-terry-towel-short':{'navy':'terry-towel-short-navy'},
  'noosa-north-reef-tee-1':{'white':'noosa-north-reef-tee-white'},'mj-offshore-fishing-club-tee':{'navy':'offshore-fishing-club-tee-navy'},
  'mj-large-outline-regfit-tee':{'white':'large-outline-regfit-tee-white'},'sand-whiting-ghost-tee-youth':{'beige':'kids-sand-whiting-tee-cream'},
  'mj-ladies-fitted-tee':{'white':'ladies-fitted-tee-white'},'mj-outline-logo-oversized-tee':{'white':'outline-logo-oversized-tee-white','navy':'outline-logo-oversized-tee-navy'},
@@ -75,7 +75,7 @@ merge = r'''
     TRANS[p.id] = h + '--' + slug(p.colours[0].name);
   }
   for (const [h, cols] of Object.entries(MJ_EXTRA)) for (const [c, file] of Object.entries(cols)) {
-    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front.jpg', back: MJ_A + 'p-' + file + '-back.jpg' };
+    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front-v3.jpg', back: MJ_A + 'p-' + file + '-back-v3.jpg' };
   }
   PRODUCTS.splice(0);
   const VARIANTS = {};
