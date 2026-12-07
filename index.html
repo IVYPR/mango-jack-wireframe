@@ -70,6 +70,7 @@
         <h2 class="h2" id="outfit-title">The MJ Launch Collection</h2>
       </div>
       <div class="outfit-intro">
+        <div class="qtabs" role="group" aria-label="Outfit style" id="otabs"><button type="button" data-m="casual" aria-pressed="true">Casual</button><button type="button" data-m="fishing" aria-pressed="false">Fishing</button></div>
         <button class="refresh" type="button" id="outfitRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Refresh the look</button>
       </div>
     </div>
@@ -105,12 +106,20 @@
   showNew('all');
   // Launch collection looks: flatlay outfits, each piece swappable by colour and size
   const OUTFITS = [
-    { name: 'Look one', items: ['sand-whiting-tee', 'broadwater-cord-short-navy', 'dad-cap-beige'] },
-    { name: 'Look two', items: ['mangrove-jack-tee', 'broadwater-cord-short-salmon', 'dad-cap-navy'] },
-    { name: 'Look three', items: ['murray-cod-fresh-tee', 'broadwater-cord-short-navy', 'dad-cap-sky-blue'] }
+    { mode: 'casual', items: ['sand-whiting-tee', 'broadwater-cord-short-navy', 'dad-cap-beige'] },
+    { mode: 'casual', items: ['mangrove-jack-tee', 'broadwater-cord-short-salmon', 'dad-cap-navy'] },
+    { mode: 'casual', items: ['murray-cod-fresh-tee', 'broadwater-cord-short-navy', 'dad-cap-sky-blue'] },
+    { mode: 'fishing', items: ['tournament-button-up-ripstop-navy', 'broadwater-cord-short-beige', 'dad-cap-beige'] },
+    { mode: 'fishing', items: ['tournament-button-up-cotton-white', 'broadwater-cord-short-navy', 'dad-cap-navy'] },
+    { mode: 'fishing', items: ['gold-outline-ls-sun-shirt', 'broadwater-cord-short-salmon', 'dad-cap-beige'] }
   ];
-  // Tops to swap in: species tees plus a few fishing shirts (not the full range)
-  const TOPS = ['sand-whiting-tee', 'mangrove-jack-tee', 'murray-cod-fresh-tee', 'tournament-button-up-ripstop-navy', 'tournament-button-up-ripstop-beige', 'tournament-button-up-cotton-white', 'gold-outline-ls-sun-shirt', 'ruby-outline-ls-sun-shirt'];
+  // Tops to swap in for each tab (a curated few, not the full range)
+  const TOPS = {
+    casual: ['sand-whiting-tee', 'mangrove-jack-tee', 'murray-cod-fresh-tee', 'outline-logo-regfit-tee-white', 'outline-logo-regfit-tee-navy', 'marlin-compass-oversize-tee-white', 'marlin-compass-oversize-tee-navy'],
+    fishing: ['tournament-button-up-ripstop-navy', 'tournament-button-up-ripstop-beige', 'tournament-button-up-cotton-white', 'tournament-button-up-cotton-navy', 'gold-outline-ls-sun-shirt', 'ruby-outline-ls-sun-shirt', 'protect-flex-game-boat-hoodie']
+  };
+  let mode = 'casual';
+  const modeOutfits = () => OUTFITS.filter((o) => o.mode === mode);
   const SIZE_LIST = { tees: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], shorts: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], headwear: ['One size'], fishing: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] };
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   let oi = 0, cur = [], sizes = [];
@@ -127,7 +136,7 @@
     document.getElementById('outfitBoard').innerHTML =
       `<img class="b-tee" src="${tee.colours[0].front}" alt=""><img class="b-short" src="${short.colours[0].front}" alt=""><img class="b-cap" src="${cap.colours[0].front}" alt="">`;
     document.getElementById('outfitList').innerHTML = cur.map((id, i) => {
-      const p = byId(id); const c = p.colours[0].name; const isTee = i === 0; const sib = isTee ? TOPS.map((t) => byId((MJ.TRANS && MJ.TRANS[t]) || t)).filter(Boolean) : MJ.siblings(p);
+      const p = byId(id); const c = p.colours[0].name; const isTee = i === 0; const sib = isTee ? TOPS[mode].map((t) => byId((MJ.TRANS && MJ.TRANS[t]) || t)).filter(Boolean) : MJ.siblings(p);
       const opts = sizeOpts(p); const allOut = opts.every((z) => z.oos);
       return `<li class="o-row">
         <a class="o-thumb pimg" href="product.html#${p.id}"><img src="${p.colours[0].front}" alt=""></a>
@@ -147,12 +156,12 @@
     document.getElementById('outfitTotal').textContent = priced.length === ps.length ? MJ.money(tot) + ' AUD' : MJ.money(tot) + ' + [$PRICE]';
     const btn = document.getElementById('outfitAdd'); btn.firstChild.textContent = 'Add all to bag ';
   };
-  const loadOutfit = (i) => { oi = i; cur = OUTFITS[i].items.slice(); sizes = cur.map((id) => pickSize(byId(id), 'M')); drawOutfit(); };
+  const loadOutfit = (i) => { oi = i; cur = modeOutfits()[i].items.slice(); sizes = cur.map((id) => pickSize(byId(id), 'M')); drawOutfit(); };
   const refreshBtn = document.getElementById('outfitRefresh'), board = document.getElementById('outfitBoard');
   refreshBtn.addEventListener('click', () => {
     refreshBtn.classList.remove('spin'); void refreshBtn.offsetWidth; refreshBtn.classList.add('spin');
     board.classList.add('fade');
-    setTimeout(() => { loadOutfit((oi + 1) % OUTFITS.length); board.classList.remove('fade'); }, 220);
+    setTimeout(() => { loadOutfit((oi + 1) % modeOutfits().length); board.classList.remove('fade'); }, 220);
   });
   document.getElementById('outfitList').addEventListener('click', (e) => {
     const b = e.target.closest('[data-to]'); if (!b) return;
@@ -165,6 +174,13 @@
     let added = 0;
     cur.forEach((id, i) => { const p = byId(id); if (sizes[i]) { MJ.addToBag(id, p.colours[0].name, sizes[i]); added++; } });
     if (added < cur.length) document.getElementById('outfitAdd').firstChild.textContent = `Added ${added} of ${cur.length}, the rest are sold out `;
+  });
+  document.getElementById('otabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === mode) return;
+    mode = b.dataset.m;
+    document.querySelectorAll('#otabs button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.m === mode));
+    board.classList.add('fade');
+    setTimeout(() => { loadOutfit(0); board.classList.remove('fade'); }, 220);
   });
   loadOutfit(0);
 
