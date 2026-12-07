@@ -988,7 +988,7 @@
           <nav class="index" aria-label="Shop categories">${indexList('')}<a href="/collections/all">Shop all<small>${PRODUCTS.length}</small></a></nav>
           <p class="only-sm" style="gap:22px;margin-top:18px"><a class="navlink" href="/pages/our-story">Our story</a><a class="navlink" href="/pages/contact">Contact</a><button class="navlink" type="button" id="searchBtn2">Search</button></p>
         </div>
-        <a href="/collections/all" class="media"><img class="bg" src="${MJ_A}kids-beach.jpg" alt="" loading="lazy"></a>
+        <a href="/collections/all" class="media"><img class="bg" src="${MJ_A}shop-all-banner.jpg" alt="" loading="lazy"></a>
       </div>
     </div>
     <div class="search" id="search">
