@@ -885,7 +885,6 @@
     { img: (MJ_A+'l-tournament-cotton-white-beach-chair.jpg'), items: [['tournament-button-up-cotton-white', 'White']] },
     { img: (MJ_A+'l-outline-regfit-white-tree.jpg'), items: [['outline-logo-regfit-tee-white', 'White']] },
     { img: (MJ_A+'l-gold-outline-sun-shirt-tree.jpg'), items: [['gold-outline-ls-sun-shirt', 'Navy']] },
-    { img: (MJ_A+'l-dad-cap-beige-beach-fishing.jpg'), items: [['dad-cap-beige', 'Beige']] },
     { img: (MJ_A+'l-kids-ruby-rashie-ute-beach.jpg'), items: [['kids-ruby-bubble-rashie', 'White']] },
     { img: (MJ_A+'l-ladies-cap-white-back-hug.jpg'), items: [['ladies-cap-white', 'White']] },
     { img: (MJ_A+'l-tournament-cotton-navy-back-fishing.jpg'), items: [['tournament-button-up-ripstop-navy', 'Navy']] },
@@ -920,7 +919,8 @@
     { img: (MJ_A+'l-sand-whiting-tee-line.jpg'), items: [['sand-whiting-tee', 'Beige']] },
     { img: (MJ_A+'l-salmon-cord-dunes-beach.jpg'), items: [['broadwater-cord-short-salmon', 'Salmon']] },
     { img: (MJ_A+'l-fish-tees-line.jpg'), items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },
-    { img: (MJ_A+'l-kids-rashies-clothesline.jpg'), items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] }
+    { img: (MJ_A+'l-kids-rashies-clothesline.jpg'), items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] },
+    { img: (MJ_A+'l-dad-cap-beige-beach-fishing.jpg'), items: [['dad-cap-beige', 'Beige']] }
   ];
   for (let i = LOOKS.length - 1; i >= 0; i--) { const l = LOOKS[i]; l.items = l.items.map(([id, c]) => [TRANS[id] || id, c]).filter(([id]) => PRODUCTS.some((p) => p.id === id)); if (!l.items.length) LOOKS.splice(i, 1); }
 
