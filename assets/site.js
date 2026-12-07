@@ -122,8 +122,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": "assets/products/outline-logo-regfit-tee-navy-front.jpg",
-          "back": "assets/products/outline-logo-regfit-tee-navy-back.jpg"
+          "front": "assets/products/outline-logo-regfit-tee-navy-front-v2.jpg",
+          "back": "assets/products/outline-logo-regfit-tee-navy-back-v2.jpg"
         }
       ],
       "price": 54.99,
@@ -151,8 +151,8 @@
       "colours": [
         {
           "name": "White",
-          "front": "assets/products/marlin-compass-oversize-tee-white-front-v2.jpg",
-          "back": "assets/products/marlin-compass-oversize-tee-white-back-v2.jpg"
+          "front": "assets/products/marlin-compass-oversize-tee-white-front-v3.jpg",
+          "back": "assets/products/marlin-compass-oversize-tee-white-back-v3.jpg"
         }
       ],
       "price": 69.99,
@@ -180,8 +180,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": "assets/products/marlin-compass-oversize-tee-navy-front-v2.jpg",
-          "back": "assets/products/marlin-compass-oversize-tee-navy-back-v2.jpg"
+          "front": "assets/products/marlin-compass-oversize-tee-navy-front-v3.jpg",
+          "back": "assets/products/marlin-compass-oversize-tee-navy-back-v3.jpg"
         }
       ],
       "price": 69.99,
