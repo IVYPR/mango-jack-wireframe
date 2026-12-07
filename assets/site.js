@@ -828,7 +828,6 @@
     { img: 'assets/looks/tournament-cotton-white-beach-chair.jpg', items: [['tournament-button-up-cotton-white', 'White']] },
     { img: 'assets/looks/outline-regfit-white-tree.jpg', items: [['outline-logo-regfit-tee-white', 'White']] },
     { img: 'assets/looks/gold-outline-sun-shirt-tree.jpg', items: [['gold-outline-ls-sun-shirt', 'Navy']] },
-    { img: 'assets/looks/dad-cap-beige-beach-fishing.jpg', items: [['dad-cap-beige', 'Beige']] },
     { img: 'assets/looks/kids-ruby-rashie-ute-beach.jpg', items: [['kids-ruby-bubble-rashie', 'White']] },
     { img: 'assets/looks/ladies-cap-white-back-hug.jpg', items: [['ladies-cap-white', 'White']] },
     { img: 'assets/looks/tournament-cotton-navy-back-fishing.jpg', items: [['tournament-button-up-ripstop-navy', 'Navy']] },
@@ -863,7 +862,8 @@
     { img: 'assets/looks/sand-whiting-tee-line.jpg', items: [['sand-whiting-tee', 'Beige']] },
     { img: 'assets/looks/salmon-cord-dunes-beach.jpg', items: [['broadwater-cord-short-salmon', 'Salmon']] },
     { img: 'assets/looks/fish-tees-line.jpg', items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },
-    { img: 'assets/looks/kids-rashies-clothesline.jpg', items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] }
+    { img: 'assets/looks/kids-rashies-clothesline.jpg', items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] },
+    { img: 'assets/looks/dad-cap-beige-beach-fishing.jpg', items: [['dad-cap-beige', 'Beige']] }
   ];
   // Looks for a product, matching colour first
   const looksFor = (id, colour) => {
