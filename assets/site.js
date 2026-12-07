@@ -822,6 +822,7 @@
   ];
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: 'assets/looks/tournament-cotton-white-beach-chair.jpg', items: [['tournament-button-up-cotton-white', 'White']] },
     { img: 'assets/looks/outline-regfit-white-tree.jpg', items: [['outline-logo-regfit-tee-white', 'White']] },
     { img: 'assets/looks/gold-outline-sun-shirt-tree.jpg', items: [['gold-outline-ls-sun-shirt', 'Navy']] },
     { img: 'assets/looks/dad-cap-beige-beach-fishing.jpg', items: [['dad-cap-beige', 'Beige']] },
@@ -858,7 +859,8 @@
     { img: 'assets/looks/murray-cod-tee-line.jpg', items: [['murray-cod-fresh-tee', 'White']] },
     { img: 'assets/looks/sand-whiting-tee-line.jpg', items: [['sand-whiting-tee', 'Beige']] },
     { img: 'assets/looks/salmon-cord-dunes-beach.jpg', items: [['broadwater-cord-short-salmon', 'Salmon']] },
-    { img: 'assets/looks/fish-tees-line.jpg', items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },
+    { img: 'assets/looks/fish-tees-line.jpg', items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },,
+    { img: 'assets/looks/kids-rashies-clothesline.jpg', items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] }
   ];
   // Looks for a product, matching colour first
   const looksFor = (id, colour) => {
@@ -867,7 +869,7 @@
   };
   const wearing = (l) => l.items.map(([pid, c]) => { const p = PRODUCTS.find((x) => x.id === pid); return p ? `<a href="product.html#${pid}">${esc(p.name)}</a>` : ''; }).filter(Boolean).join(' · ');
   // Product-only campaign shots (nobody wearing them)
-  const STILL = /(mangrove-jack-tee-4wd-door|dad-cap-beige-driftwood|dad-cap-navy-dashboard|murray-cod-tee-line|sand-whiting-tee-line|fish-tees-line|gold-outline-sun-shirt-tree|outline-regfit-white-tree)\./;
+  const STILL = /(mangrove-jack-tee-4wd-door|dad-cap-beige-driftwood|dad-cap-navy-dashboard|murray-cod-tee-line|sand-whiting-tee-line|fish-tees-line|gold-outline-sun-shirt-tree|outline-regfit-white-tree|kids-rashies-clothesline|tournament-cotton-white-beach-chair)\./;
   const lookTile = (l, opts = {}) => `
     <figure class="look">
       <a class="pimg" href="product.html#${l.items[0][0]}"><img src="${l.img}" alt="Model wearing ${esc(l.items.map(([pid]) => (PRODUCTS.find((x) => x.id === pid) || {}).name).join(' and '))}" loading="lazy">${(() => { const p = PRODUCTS.find((x) => x.id === l.items[0][0]); const c = p && (p.colours.find((x) => x.name === l.items[0][1]) || p.colours[0]); return c && opts.flat !== false ? `<img class="alt alt-flat" src="${c.front}" alt="" loading="lazy">` : ''; })()}</a>
