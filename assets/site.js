@@ -151,8 +151,8 @@
       "colours": [
         {
           "name": "White",
-          "front": "assets/products/marlin-compass-oversize-tee-white-front.jpg",
-          "back": "assets/products/marlin-compass-oversize-tee-white-back.jpg"
+          "front": "assets/products/marlin-compass-oversize-tee-white-front-v2.jpg",
+          "back": "assets/products/marlin-compass-oversize-tee-white-back-v2.jpg"
         }
       ],
       "price": 69.99,
