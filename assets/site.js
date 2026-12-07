@@ -879,6 +879,7 @@
 
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: (MJ_A+'l-dad-cap-sky-blue-riverbank-hug.jpg'), items: [['dad-cap-sky-blue', 'Sky Blue']] },
     { img: (MJ_A+'l-marlin-navy-riverbank-log.jpg'), items: [['marlin-compass-oversize-tee-navy', 'Navy']] },
     { img: (MJ_A+'l-tournament-cotton-white-beach-chair.jpg'), items: [['tournament-button-up-cotton-white', 'White']] },
     { img: (MJ_A+'l-outline-regfit-white-tree.jpg'), items: [['outline-logo-regfit-tee-white', 'White']] },
