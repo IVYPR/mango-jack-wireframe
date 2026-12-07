@@ -184,7 +184,7 @@ def tmpl(name, main, scripts, hero, pre=''):
 
 m,s,h=part('index.html')
 s=[x.replace("pick.map((id) => PRODUCTS.find((p) => p.id === id))","pick.map((id) => PRODUCTS.find((p) => p.id === (MJ.TRANS[id] || id))).filter(Boolean)")
-     .replace("const byId = (id) => PRODUCTS.find((p) => p.id === id);","const byId = (id) => PRODUCTS.find((p) => p.id === id);\n  const loose = (id) => byId(MJ.TRANS[id] || id) || PRODUCTS.find((p) => MJ.IN(p, /cap/.test(id) ? 'headwear' : /cord-short/.test(id) ? 'shorts' : 'tees'));\n  OUTFITS.forEach((o) => { o.items = o.items.map((id) => loose(id).id); });") for x in s]
+     .replace("const byId = (id) => PRODUCTS.find((p) => p.id === id);","const byId = (id) => PRODUCTS.find((p) => p.id === id);\n  const CAP_ALT = { 'dad-cap-navy': 'mj-striped-trucker-cap-navy-ruby--navy-ruby', 'dad-cap-sky-blue': 'mj-striped-trucker-cap-navy-ruby-copy--orange-grey' };\n  const loose = (id) => byId(MJ.TRANS[id] || id) || byId(CAP_ALT[id]) || PRODUCTS.find((p) => MJ.IN(p, /cap/.test(id) ? 'headwear' : /cord-short/.test(id) ? 'shorts' : 'tees'));\n  OUTFITS.forEach((o) => { o.items = o.items.map((id) => loose(id).id); });") for x in s]
 assert any('loose(id).id' in x for x in s) and any('MJ.TRANS[id]' in x for x in s)
 tmpl('index.liquid',m,s,h)
 m,s,h=part('shop.html')
