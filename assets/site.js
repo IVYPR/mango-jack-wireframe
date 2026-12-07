@@ -93,8 +93,8 @@
       "colours": [
         {
           "name": "White",
-          "front": "assets/products/outline-logo-regfit-tee-white-front.jpg",
-          "back": "assets/products/outline-logo-regfit-tee-white-back.jpg"
+          "front": "assets/products/outline-logo-regfit-tee-white-front-v2.jpg",
+          "back": "assets/products/outline-logo-regfit-tee-white-back-v2.jpg"
         }
       ],
       "price": 54.99,
