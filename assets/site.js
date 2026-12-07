@@ -9,8 +9,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-murray-cod-fresh-tee-beige-front.jpg"),
-          "back": (MJ_A+"p-murray-cod-fresh-tee-beige-back.jpg")
+          "front": (MJ_A+"p-murray-cod-fresh-tee-beige-front-v3.jpg"),
+          "back": (MJ_A+"p-murray-cod-fresh-tee-beige-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -37,8 +37,8 @@
       "colours": [
         {
           "name": "Beige",
-          "front": (MJ_A+"p-sand-whiting-tee-beige-front.jpg"),
-          "back": (MJ_A+"p-sand-whiting-tee-beige-back.jpg")
+          "front": (MJ_A+"p-sand-whiting-tee-beige-front-v3.jpg"),
+          "back": (MJ_A+"p-sand-whiting-tee-beige-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -65,8 +65,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-mangrove-jack-tee-white-front.jpg"),
-          "back": (MJ_A+"p-mangrove-jack-tee-white-back.jpg")
+          "front": (MJ_A+"p-mangrove-jack-tee-white-front-v3.jpg"),
+          "back": (MJ_A+"p-mangrove-jack-tee-white-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -93,8 +93,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-outline-logo-regfit-tee-white-front.jpg"),
-          "back": (MJ_A+"p-outline-logo-regfit-tee-white-back.jpg")
+          "front": (MJ_A+"p-outline-logo-regfit-tee-white-front-v3.jpg"),
+          "back": (MJ_A+"p-outline-logo-regfit-tee-white-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -122,8 +122,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-outline-logo-regfit-tee-navy-front.jpg"),
-          "back": (MJ_A+"p-outline-logo-regfit-tee-navy-back.jpg")
+          "front": (MJ_A+"p-outline-logo-regfit-tee-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-outline-logo-regfit-tee-navy-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -151,8 +151,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-marlin-compass-oversize-tee-white-front.jpg"),
-          "back": (MJ_A+"p-marlin-compass-oversize-tee-white-back.jpg")
+          "front": (MJ_A+"p-marlin-compass-oversize-tee-white-front-v3.jpg"),
+          "back": (MJ_A+"p-marlin-compass-oversize-tee-white-back-v3.jpg")
         }
       ],
       "price": 69.99,
@@ -180,8 +180,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-marlin-compass-oversize-tee-navy-front-v2.jpg"),
-          "back": (MJ_A+"p-marlin-compass-oversize-tee-navy-back-v2.jpg")
+          "front": (MJ_A+"p-marlin-compass-oversize-tee-navy-front-v2-v3.jpg"),
+          "back": (MJ_A+"p-marlin-compass-oversize-tee-navy-back-v2-v3.jpg")
         }
       ],
       "price": 69.99,
@@ -209,8 +209,8 @@
       "colours": [
         {
           "name": "Azure Blue",
-          "front": (MJ_A+"p-kids-crabby-tee-azure-front.jpg"),
-          "back": (MJ_A+"p-kids-crabby-tee-azure-back.jpg")
+          "front": (MJ_A+"p-kids-crabby-tee-azure-front-v3.jpg"),
+          "back": (MJ_A+"p-kids-crabby-tee-azure-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -245,8 +245,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-kids-gold-outline-tee-navy-front.jpg"),
-          "back": (MJ_A+"p-kids-gold-outline-tee-navy-back.jpg")
+          "front": (MJ_A+"p-kids-gold-outline-tee-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-kids-gold-outline-tee-navy-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -281,8 +281,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-kids-ruby-bubble-tee-white-front.jpg"),
-          "back": (MJ_A+"p-kids-ruby-bubble-tee-white-back.jpg")
+          "front": (MJ_A+"p-kids-ruby-bubble-tee-white-front-v3.jpg"),
+          "back": (MJ_A+"p-kids-ruby-bubble-tee-white-back-v3.jpg")
         }
       ],
       "price": 54.99,
@@ -317,8 +317,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-kids-ruby-bubble-rashie-white-front.jpg"),
-          "back": (MJ_A+"p-kids-ruby-bubble-rashie-white-back.jpg")
+          "front": (MJ_A+"p-kids-ruby-bubble-rashie-white-front-v3.jpg"),
+          "back": (MJ_A+"p-kids-ruby-bubble-rashie-white-back-v3.jpg")
         }
       ],
       "price": 64.99,
@@ -353,8 +353,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-kids-crabby-rashie-navy-front.jpg"),
-          "back": (MJ_A+"p-kids-crabby-rashie-navy-back.jpg")
+          "front": (MJ_A+"p-kids-crabby-rashie-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-kids-crabby-rashie-navy-back-v3.jpg")
         }
       ],
       "price": 64.99,
@@ -389,8 +389,8 @@
       "colours": [
         {
           "name": "Beige",
-          "front": (MJ_A+"p-broadwater-cord-short-beige-front.jpg"),
-          "back": (MJ_A+"p-broadwater-cord-short-beige-back.jpg")
+          "front": (MJ_A+"p-broadwater-cord-short-beige-front-v3.jpg"),
+          "back": (MJ_A+"p-broadwater-cord-short-beige-back-v3.jpg")
         }
       ],
       "price": 79.99,
@@ -420,8 +420,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-broadwater-cord-short-navy-front.jpg"),
-          "back": (MJ_A+"p-broadwater-cord-short-navy-back.jpg")
+          "front": (MJ_A+"p-broadwater-cord-short-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-broadwater-cord-short-navy-back-v3.jpg")
         }
       ],
       "price": 79.99,
@@ -451,8 +451,8 @@
       "colours": [
         {
           "name": "Salmon",
-          "front": (MJ_A+"p-broadwater-cord-short-salmon-front.jpg"),
-          "back": (MJ_A+"p-broadwater-cord-short-salmon-back.jpg")
+          "front": (MJ_A+"p-broadwater-cord-short-salmon-front-v3.jpg"),
+          "back": (MJ_A+"p-broadwater-cord-short-salmon-back-v3.jpg")
         }
       ],
       "price": 79.99,
@@ -482,8 +482,8 @@
       "colours": [
         {
           "name": "Beige",
-          "front": (MJ_A+"p-dad-cap-beige-front.jpg"),
-          "back": (MJ_A+"p-dad-cap-beige-back.jpg")
+          "front": (MJ_A+"p-dad-cap-beige-front-v3.jpg"),
+          "back": (MJ_A+"p-dad-cap-beige-back-v3.jpg")
         }
       ],
       "price": 49.99,
@@ -503,8 +503,8 @@
       "colours": [
         {
           "name": "Sky Blue",
-          "front": (MJ_A+"p-dad-cap-sky-blue-front.jpg"),
-          "back": (MJ_A+"p-dad-cap-sky-blue-back.jpg")
+          "front": (MJ_A+"p-dad-cap-sky-blue-front-v3.jpg"),
+          "back": (MJ_A+"p-dad-cap-sky-blue-back-v3.jpg")
         }
       ],
       "price": 49.99,
@@ -524,8 +524,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-dad-cap-navy-front.jpg"),
-          "back": (MJ_A+"p-dad-cap-navy-back.jpg")
+          "front": (MJ_A+"p-dad-cap-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-dad-cap-navy-back-v3.jpg")
         }
       ],
       "price": 49.99,
@@ -545,8 +545,8 @@
       "colours": [
         {
           "name": "Pink",
-          "front": (MJ_A+"p-ladies-cap-pink-front.jpg"),
-          "back": (MJ_A+"p-ladies-cap-pink-back.jpg")
+          "front": (MJ_A+"p-ladies-cap-pink-front-v3.jpg"),
+          "back": (MJ_A+"p-ladies-cap-pink-back-v3.jpg")
         }
       ],
       "price": 49.99,
@@ -566,8 +566,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-ladies-cap-white-front.jpg"),
-          "back": (MJ_A+"p-ladies-cap-white-back.jpg")
+          "front": (MJ_A+"p-ladies-cap-white-front-v3.jpg"),
+          "back": (MJ_A+"p-ladies-cap-white-back-v3.jpg")
         }
       ],
       "price": 49.99,
@@ -587,8 +587,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-tournament-button-up-ripstop-navy-front.jpg"),
-          "back": (MJ_A+"p-tournament-button-up-ripstop-navy-back.jpg")
+          "front": (MJ_A+"p-tournament-button-up-ripstop-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-tournament-button-up-ripstop-navy-back-v3.jpg")
         }
       ],
       "price": 99.99,
@@ -617,8 +617,8 @@
       "colours": [
         {
           "name": "Beige",
-          "front": (MJ_A+"p-tournament-button-up-ripstop-beige-front.jpg"),
-          "back": (MJ_A+"p-tournament-button-up-ripstop-beige-back.jpg")
+          "front": (MJ_A+"p-tournament-button-up-ripstop-beige-front-v3.jpg"),
+          "back": (MJ_A+"p-tournament-button-up-ripstop-beige-back-v3.jpg")
         }
       ],
       "price": 99.99,
@@ -647,8 +647,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-tournament-button-up-cotton-white-front.jpg"),
-          "back": (MJ_A+"p-tournament-button-up-cotton-white-back.jpg")
+          "front": (MJ_A+"p-tournament-button-up-cotton-white-front-v3.jpg"),
+          "back": (MJ_A+"p-tournament-button-up-cotton-white-back-v3.jpg")
         }
       ],
       "price": 99.99,
@@ -677,8 +677,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-tournament-button-up-cotton-navy-front.jpg"),
-          "back": (MJ_A+"p-tournament-button-up-cotton-navy-back.jpg")
+          "front": (MJ_A+"p-tournament-button-up-cotton-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-tournament-button-up-cotton-navy-back-v3.jpg")
         }
       ],
       "price": 99.99,
@@ -707,8 +707,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-gold-outline-ls-sun-shirt-navy-front.jpg"),
-          "back": (MJ_A+"p-gold-outline-ls-sun-shirt-navy-back.jpg")
+          "front": (MJ_A+"p-gold-outline-ls-sun-shirt-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-gold-outline-ls-sun-shirt-navy-back-v3.jpg")
         }
       ],
       "price": 64.99,
@@ -735,8 +735,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-ruby-outline-ls-sun-shirt-white-front.jpg"),
-          "back": (MJ_A+"p-ruby-outline-ls-sun-shirt-white-back.jpg")
+          "front": (MJ_A+"p-ruby-outline-ls-sun-shirt-white-front-v3.jpg"),
+          "back": (MJ_A+"p-ruby-outline-ls-sun-shirt-white-back-v3.jpg")
         }
       ],
       "price": 64.99,
@@ -763,8 +763,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-protect-flex-game-boat-hoodie-white-front.jpg"),
-          "back": (MJ_A+"p-protect-flex-game-boat-hoodie-white-back.jpg")
+          "front": (MJ_A+"p-protect-flex-game-boat-hoodie-white-front-v3.jpg"),
+          "back": (MJ_A+"p-protect-flex-game-boat-hoodie-white-back-v3.jpg")
         }
       ],
       "price": 99.99,
@@ -790,8 +790,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-kids-crabby-ls-sun-shirt-navy-front.jpg"),
-          "back": (MJ_A+"p-kids-crabby-ls-sun-shirt-navy-back.jpg")
+          "front": (MJ_A+"p-kids-crabby-ls-sun-shirt-navy-front-v3.jpg"),
+          "back": (MJ_A+"p-kids-crabby-ls-sun-shirt-navy-back-v3.jpg")
         }
       ],
       "price": 59.99,
@@ -822,7 +822,7 @@
   ];
   // ---- Catalogue comes straight from Shopify; our photography and copy overlay it ----
   const MJ_HANDLE = {"murray-cod-fresh-tee": "murray-cod-fresh-tee", "sand-whiting-tee": "sand-whiting-ghost-tee-1", "mangrove-jack-tee": "mangrove-jack-assassin-tee", "broadwater-cord-short-beige": "mj-broadwater-cord-short", "broadwater-cord-short-navy": "mj-broadwater-cord-short", "broadwater-cord-short-salmon": "mj-broadwater-cord-short", "dad-cap-beige": "mj-beige-dad-cap", "dad-cap-sky-blue": "mj-sky-blue-dad-cap", "dad-cap-navy": "mj-navy-dad-cap", "tournament-button-up-ripstop-navy": "mj-tournament-button-up-ripstop", "tournament-button-up-ripstop-beige": "mj-tournament-button-up-ripstop", "tournament-button-up-cotton-white": "mj-tournament-button-up-cotton", "tournament-button-up-cotton-navy": "mj-tournament-button-up-cotton", "gold-outline-ls-sun-shirt": "mj-gold-outline-ls-sun-shirt", "ruby-outline-ls-sun-shirt": "mj-ruby-outline-ls-sun-shirt", "outline-logo-regfit-tee-white": "mj-outline-logo-regfit-tee", "outline-logo-regfit-tee-navy": "mj-outline-logo-regfit-tee", "marlin-compass-oversize-tee-white": "marlin-compass-oversize-tee", "marlin-compass-oversize-tee-navy": "marlin-compass-oversize-tee", "ladies-cap-pink": "mj-ladies-pink-cap", "ladies-cap-white": "mj-ladies-white-cap", "kids-crabby-tee": "mj-crabby-kids-tee", "kids-gold-outline-tee": "mj-kids-gold-outline-tee", "kids-ruby-bubble-tee": "mj-kids-ruby-bubble-tee", "kids-ruby-bubble-rashie": "mj-kids-ruby-bubble-rashie", "kids-crabby-rashie": "mj-crabby-kids-rashie", "protect-flex-game-boat-hoodie": "mj-protect-flex-game-boat-hoodie", "kids-crabby-ls-sun-shirt": "mj-kids-crabby-ls-sun-shirt"};
-  const MJ_EXTRA = {"mj-ls-button-up-nbp-cotton": {"white": "tournament-button-up-cotton-white"}, "mj-terry-towel-short": {"navy": "terry-towel-short-navy"}, "noosa-north-reef-tee-1": {"white": "noosa-north-reef-tee-white"}, "mj-offshore-fishing-club-tee": {"navy": "offshore-fishing-club-tee-navy"}, "mj-large-outline-regfit-tee": {"white": "large-outline-regfit-tee-white"}, "sand-whiting-ghost-tee-youth": {"beige": "kids-sand-whiting-tee-cream"}, "mj-ladies-fitted-tee": {"white": "ladies-fitted-tee-white"}, "mj-outline-logo-oversized-tee": {"white": "outline-logo-oversized-tee-white", "navy": "outline-logo-oversized-tee-navy"}, "mj-tournament-button-up-ripstop": {"white": "tournament-button-up-ripstop-white"}, "mj-sky-blue-dad-cap": {"sky blue": "dad-cap-sky-blue"}, "mj-navy-dad-cap": {"navy": "dad-cap-navy"}};
+  const MJ_EXTRA = {"mj-ls-button-up-nbp-cotton": {"white": "ls-button-up-nbp-cotton-white"}, "mj-broadwater-ladies-cord-short": {"beige": "ladies-broadwater-cord-short-beige", "navy": "ladies-broadwater-cord-short-navy", "salmon": "ladies-broadwater-cord-short-salmon"}, "mj-striped-trucker-cap-navy-ruby": {"navy/ruby": "striped-trucker-cap-navy-ruby", "navy-ruby": "striped-trucker-cap-navy-ruby", "one colour": "striped-trucker-cap-navy-ruby"}, "mj-striped-trucker-cap-navy-ruby-copy": {"orange/grey": "striped-trucker-cap-orange-grey", "orange-grey": "striped-trucker-cap-orange-grey", "one colour": "striped-trucker-cap-orange-grey"}, "land-rover-beach-oversize-tee-1": {"white": "land-rover-beach-oversize-tee-white"}, "coral-trout-tournament-tee": {"white": "coral-trout-tournament-tee-white"}, "mango-jack-assassin-tee-youth": {"white": "mangrove-jack-assassin-tee-youth-white"}, "mj-terry-towel-short": {"navy": "terry-towel-short-navy"}, "noosa-north-reef-tee-1": {"white": "noosa-north-reef-tee-white"}, "mj-offshore-fishing-club-tee": {"navy": "offshore-fishing-club-tee-navy"}, "mj-large-outline-regfit-tee": {"white": "large-outline-regfit-tee-white"}, "sand-whiting-ghost-tee-youth": {"beige": "kids-sand-whiting-tee-cream"}, "mj-ladies-fitted-tee": {"white": "ladies-fitted-tee-white"}, "mj-outline-logo-oversized-tee": {"white": "outline-logo-oversized-tee-white", "navy": "outline-logo-oversized-tee-navy"}, "mj-tournament-button-up-ripstop": {"white": "tournament-button-up-ripstop-white"}, "mj-sky-blue-dad-cap": {"sky blue": "dad-cap-sky-blue"}, "mj-navy-dad-cap": {"navy": "dad-cap-navy"}};
   const SIZE_NORM = { Small: 'S', Medium: 'M', Large: 'L', 'Extra Large': 'XL' };
   const CAT_OF = { shirts: 'tees', shorts: 'shorts', 'fishing-shirts': 'fishing', headwear: 'headwear' };
   const SHOP = window.MJ_SHOP || {};
@@ -844,7 +844,7 @@
     TRANS[p.id] = h + '--' + slug(p.colours[0].name);
   }
   for (const [h, cols] of Object.entries(MJ_EXTRA)) for (const [c, file] of Object.entries(cols)) {
-    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front.jpg', back: MJ_A + 'p-' + file + '-back.jpg' };
+    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front-v3.jpg', back: MJ_A + 'p-' + file + '-back-v3.jpg' };
   }
   PRODUCTS.splice(0);
   const VARIANTS = {};
