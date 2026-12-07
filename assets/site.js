@@ -93,8 +93,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-outline-logo-regfit-tee-white-front-v5.jpg"),
-          "back": (MJ_A+"p-outline-logo-regfit-tee-white-back-v5.jpg")
+          "front": (MJ_A+"p-outline-logo-regfit-tee-white-front-v2-v5.jpg"),
+          "back": (MJ_A+"p-outline-logo-regfit-tee-white-back-v2-v5.jpg")
         }
       ],
       "price": 54.99,
