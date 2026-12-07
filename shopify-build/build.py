@@ -7,7 +7,7 @@ for d in ['layout','templates','templates/customers','sections','snippets','asse
 # ---------- assets (flat) ----------
 def flat(rel):  # assets/products/x.jpg -> p-x.jpg
     rel=rel[len('assets/'):]
-    if rel.startswith('products/'): return 'p-'+rel[9:].replace('.jpg','-v3.jpg')
+    if rel.startswith('products/'): return 'p-'+rel[9:].replace('.jpg','-v4.jpg')
     if rel.startswith('looks/'): return 'l-'+rel[6:]
     if rel.startswith('film/'): return rel[5:]
     return rel
@@ -75,7 +75,7 @@ merge = r'''
     TRANS[p.id] = h + '--' + slug(p.colours[0].name);
   }
   for (const [h, cols] of Object.entries(MJ_EXTRA)) for (const [c, file] of Object.entries(cols)) {
-    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front-v3.jpg', back: MJ_A + 'p-' + file + '-back-v3.jpg' };
+    const k = h + '|' + c; if (!OVER[k]) OVER[k] = { front: MJ_A + 'p-' + file + '-front-v4.jpg', back: MJ_A + 'p-' + file + '-back-v4.jpg' };
   }
   PRODUCTS.splice(0);
   const VARIANTS = {};
