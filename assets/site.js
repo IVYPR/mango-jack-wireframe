@@ -122,8 +122,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-outline-logo-regfit-tee-navy-front-v5.jpg"),
-          "back": (MJ_A+"p-outline-logo-regfit-tee-navy-back-v5.jpg")
+          "front": (MJ_A+"p-outline-logo-regfit-tee-navy-front-v2-v5.jpg"),
+          "back": (MJ_A+"p-outline-logo-regfit-tee-navy-back-v2-v5.jpg")
         }
       ],
       "price": 54.99,
@@ -151,8 +151,8 @@
       "colours": [
         {
           "name": "White",
-          "front": (MJ_A+"p-marlin-compass-oversize-tee-white-front-v2-v5.jpg"),
-          "back": (MJ_A+"p-marlin-compass-oversize-tee-white-back-v2-v5.jpg")
+          "front": (MJ_A+"p-marlin-compass-oversize-tee-white-front-v3-v5.jpg"),
+          "back": (MJ_A+"p-marlin-compass-oversize-tee-white-back-v3-v5.jpg")
         }
       ],
       "price": 69.99,
@@ -180,8 +180,8 @@
       "colours": [
         {
           "name": "Navy",
-          "front": (MJ_A+"p-marlin-compass-oversize-tee-navy-front-v2-v5.jpg"),
-          "back": (MJ_A+"p-marlin-compass-oversize-tee-navy-back-v2-v5.jpg")
+          "front": (MJ_A+"p-marlin-compass-oversize-tee-navy-front-v3-v5.jpg"),
+          "back": (MJ_A+"p-marlin-compass-oversize-tee-navy-back-v3-v5.jpg")
         }
       ],
       "price": 69.99,
@@ -822,7 +822,7 @@
   ];
   // ---- Catalogue comes straight from Shopify; our photography and copy overlay it ----
   const MJ_HANDLE = {"murray-cod-fresh-tee": "murray-cod-fresh-tee", "sand-whiting-tee": "sand-whiting-ghost-tee-1", "mangrove-jack-tee": "mangrove-jack-assassin-tee", "broadwater-cord-short-beige": "mj-broadwater-cord-short", "broadwater-cord-short-navy": "mj-broadwater-cord-short", "broadwater-cord-short-salmon": "mj-broadwater-cord-short", "dad-cap-beige": "mj-beige-dad-cap", "dad-cap-sky-blue": "mj-sky-blue-dad-cap", "dad-cap-navy": "mj-navy-dad-cap", "tournament-button-up-ripstop-navy": "mj-tournament-button-up-ripstop", "tournament-button-up-ripstop-beige": "mj-tournament-button-up-ripstop", "tournament-button-up-cotton-white": "mj-tournament-button-up-cotton", "tournament-button-up-cotton-navy": "mj-tournament-button-up-cotton", "gold-outline-ls-sun-shirt": "mj-gold-outline-ls-sun-shirt", "ruby-outline-ls-sun-shirt": "mj-ruby-outline-ls-sun-shirt", "outline-logo-regfit-tee-white": "mj-outline-logo-regfit-tee", "outline-logo-regfit-tee-navy": "mj-outline-logo-regfit-tee", "marlin-compass-oversize-tee-white": "marlin-compass-oversize-tee", "marlin-compass-oversize-tee-navy": "marlin-compass-oversize-tee", "ladies-cap-pink": "mj-ladies-pink-cap", "ladies-cap-white": "mj-ladies-white-cap", "kids-crabby-tee": "mj-crabby-kids-tee", "kids-gold-outline-tee": "mj-kids-gold-outline-tee", "kids-ruby-bubble-tee": "mj-kids-ruby-bubble-tee", "kids-ruby-bubble-rashie": "mj-kids-ruby-bubble-rashie", "kids-crabby-rashie": "mj-crabby-kids-rashie", "protect-flex-game-boat-hoodie": "mj-protect-flex-game-boat-hoodie", "kids-crabby-ls-sun-shirt": "mj-kids-crabby-ls-sun-shirt"};
-  const MJ_EXTRA = {"mj-ls-button-up-nbp-cotton": {"white": "ls-button-up-nbp-cotton-white"}, "mj-broadwater-ladies-cord-short": {"beige": "ladies-broadwater-cord-short-beige", "navy": "ladies-broadwater-cord-short-navy", "salmon": "ladies-broadwater-cord-short-salmon"}, "mj-striped-trucker-cap-navy-ruby": {"navy/ruby": "striped-trucker-cap-navy-ruby", "navy-ruby": "striped-trucker-cap-navy-ruby", "one colour": "striped-trucker-cap-navy-ruby"}, "mj-striped-trucker-cap-navy-ruby-copy": {"orange/grey": "striped-trucker-cap-orange-grey", "orange-grey": "striped-trucker-cap-orange-grey", "one colour": "striped-trucker-cap-orange-grey"}, "land-rover-beach-oversize-tee-1": {"white": "land-rover-beach-oversize-tee-white"}, "coral-trout-tournament-tee": {"white": "coral-trout-tournament-tee-white"}, "mango-jack-assassin-tee-youth": {"white": "mangrove-jack-assassin-tee-youth-white"}, "mj-terry-towel-short": {"navy": "terry-towel-short-navy"}, "noosa-north-reef-tee-1": {"white": "noosa-north-reef-tee-white"}, "mj-offshore-fishing-club-tee": {"navy": "offshore-fishing-club-tee-navy"}, "mj-large-outline-regfit-tee": {"white": "large-outline-regfit-tee-white"}, "sand-whiting-ghost-tee-youth": {"beige": "kids-sand-whiting-tee-cream"}, "mj-ladies-fitted-tee": {"white": "ladies-fitted-tee-white"}, "mj-outline-logo-oversized-tee": {"white": "outline-logo-oversized-tee-white", "navy": "outline-logo-oversized-tee-navy"}, "mj-tournament-button-up-ripstop": {"white": "tournament-button-up-ripstop-white"}, "mj-sky-blue-dad-cap": {"sky blue": "dad-cap-sky-blue"}, "mj-navy-dad-cap": {"navy": "dad-cap-navy"}};
+  const MJ_EXTRA = {"mj-ls-button-up-nbp-cotton": {"white": "ls-button-up-nbp-cotton-white"}, "mj-broadwater-ladies-cord-short": {"beige": "ladies-broadwater-cord-short-beige", "navy": "ladies-broadwater-cord-short-navy", "salmon": "ladies-broadwater-cord-short-salmon"}, "mj-striped-trucker-cap-navy-ruby": {"navy/ruby": "striped-trucker-cap-navy-ruby", "navy-ruby": "striped-trucker-cap-navy-ruby", "one colour": "striped-trucker-cap-navy-ruby"}, "mj-striped-trucker-cap-navy-ruby-copy": {"orange/grey": "striped-trucker-cap-orange-grey", "orange-grey": "striped-trucker-cap-orange-grey", "one colour": "striped-trucker-cap-orange-grey"}, "land-rover-beach-oversize-tee-1": {"white": "land-rover-beach-oversize-tee-white-r2"}, "coral-trout-tournament-tee": {"white": "coral-trout-tournament-tee-white-r2"}, "mango-jack-assassin-tee-youth": {"white": "mangrove-jack-assassin-tee-youth-white"}, "mj-terry-towel-short": {"navy": "terry-towel-short-navy"}, "noosa-north-reef-tee-1": {"white": "noosa-north-reef-tee-white-r2"}, "mj-offshore-fishing-club-tee": {"navy": "offshore-fishing-club-tee-navy-r2"}, "mj-large-outline-regfit-tee": {"white": "large-outline-regfit-tee-white"}, "sand-whiting-ghost-tee-youth": {"beige": "kids-sand-whiting-tee-cream"}, "mj-ladies-fitted-tee": {"white": "ladies-fitted-tee-white"}, "mj-outline-logo-oversized-tee": {"white": "outline-logo-oversized-tee-white-r2", "navy": "outline-logo-oversized-tee-navy-r2"}, "mj-tournament-button-up-ripstop": {"white": "tournament-button-up-ripstop-white"}, "mj-sky-blue-dad-cap": {"sky blue": "dad-cap-sky-blue"}, "mj-navy-dad-cap": {"navy": "dad-cap-navy"}};
   const SIZE_NORM = { Small: 'S', Medium: 'M', Large: 'L', 'Extra Large': 'XL' };
   const CAT_OF = { shirts: 'tees', shorts: 'shorts', 'fishing-shirts': 'fishing', headwear: 'headwear' };
   const SHOP = window.MJ_SHOP || {};
