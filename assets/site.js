@@ -879,6 +879,7 @@
 
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: (MJ_A+'l-gold-outline-sun-shirt-tree.jpg'), items: [['gold-outline-ls-sun-shirt', 'Navy']] },
     { img: (MJ_A+'l-dad-cap-beige-beach-fishing.jpg'), items: [['dad-cap-beige', 'Beige']] },
     { img: (MJ_A+'l-kids-ruby-rashie-ute-beach.jpg'), items: [['kids-ruby-bubble-rashie', 'White']] },
     { img: (MJ_A+'l-ladies-cap-white-back-hug.jpg'), items: [['ladies-cap-white', 'White']] },
@@ -924,7 +925,7 @@
   };
   const wearing = (l) => l.items.map(([pid, c]) => { const p = PRODUCTS.find((x) => x.id === pid); return p ? `<a href="${purl(pid)}">${esc(p.name)}</a>` : ''; }).filter(Boolean).join(' · ');
   // Product-only campaign shots (nobody wearing them)
-  const STILL = /(mangrove-jack-tee-4wd-door|dad-cap-beige-driftwood|dad-cap-navy-dashboard|murray-cod-tee-line|sand-whiting-tee-line|fish-tees-line)\./;
+  const STILL = /(mangrove-jack-tee-4wd-door|dad-cap-beige-driftwood|dad-cap-navy-dashboard|murray-cod-tee-line|sand-whiting-tee-line|fish-tees-line|gold-outline-sun-shirt-tree)\./;
   const lookTile = (l, opts = {}) => `
     <figure class="look">
       <a class="pimg" href="${purl(l.items[0][0])}"><img src="${l.img}" alt="Model wearing ${esc(l.items.map(([pid]) => (PRODUCTS.find((x) => x.id === pid) || {}).name).join(' and '))}" loading="lazy">${(() => { const p = PRODUCTS.find((x) => x.id === l.items[0][0]); const c = p && (p.colours.find((x) => x.name === l.items[0][1]) || p.colours[0]); return c && opts.flat !== false ? `<img class="alt alt-flat" src="${c.front}" alt="" loading="lazy">` : ''; })()}</a>
