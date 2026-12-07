@@ -317,3 +317,7 @@ body.pad-top main{padding-top:75px}
 .ptile.soon .pimg img{object-fit:cover}
 
 @media (max-width:760px){.pgrid .look.wide{grid-column:1/-1}.pgrid .look.wide .pimg{aspect-ratio:4/5}.pgrid .look.wide .pimg img{object-fit:cover;width:100%;height:100%}}
+
+/* Lifestyle-first tiles in the shop grid */
+.ptile.show-look .pimg .alt{opacity:1}
+@media (hover:hover){.ptile.show-look:hover .pimg .alt{opacity:0}}
