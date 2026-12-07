@@ -919,7 +919,7 @@
     { img: (MJ_A+'l-murray-cod-tee-line.jpg'), items: [['murray-cod-fresh-tee', 'White']] },
     { img: (MJ_A+'l-sand-whiting-tee-line.jpg'), items: [['sand-whiting-tee', 'Beige']] },
     { img: (MJ_A+'l-salmon-cord-dunes-beach.jpg'), items: [['broadwater-cord-short-salmon', 'Salmon']] },
-    { img: (MJ_A+'l-fish-tees-line.jpg'), items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },,
+    { img: (MJ_A+'l-fish-tees-line.jpg'), items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },
     { img: (MJ_A+'l-kids-rashies-clothesline.jpg'), items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] }
   ];
   for (let i = LOOKS.length - 1; i >= 0; i--) { const l = LOOKS[i]; l.items = l.items.map(([id, c]) => [TRANS[id] || id, c]).filter(([id]) => PRODUCTS.some((p) => p.id === id)); if (!l.items.length) LOOKS.splice(i, 1); }
