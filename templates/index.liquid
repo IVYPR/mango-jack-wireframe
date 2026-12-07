@@ -95,6 +95,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: 'Look two', items: ['mangrove-jack-tee', 'broadwater-cord-short-salmon', 'dad-cap-navy'] },
     { name: 'Look three', items: ['murray-cod-fresh-tee', 'broadwater-cord-short-navy', 'dad-cap-sky-blue'] }
   ];
+  // Tops to swap in: the species tees plus a few fishing shirts (not the full range)
+  const TOPS = ['sand-whiting-tee', 'mangrove-jack-tee', 'murray-cod-fresh-tee', 'tournament-button-up-ripstop-navy', 'tournament-button-up-ripstop-beige', 'tournament-button-up-cotton-white', 'gold-outline-ls-sun-shirt', 'ruby-outline-ls-sun-shirt'];
   const SIZE_LIST = { tees: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], shorts: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], headwear: ['One size'], fishing: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] };
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const loose = (id) => byId(MJ.TRANS[id] || id) || PRODUCTS.find((p) => MJ.IN(p, /cap/.test(id) ? 'headwear' : /cord-short/.test(id) ? 'shorts' : 'tees'));
@@ -113,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('outfitBoard').innerHTML =
       `<img class="b-tee" src="${tee.colours[0].front}" alt=""><img class="b-short" src="${short.colours[0].front}" alt=""><img class="b-cap" src="${cap.colours[0].front}" alt="">`;
     document.getElementById('outfitList').innerHTML = cur.map((id, i) => {
-      const p = byId(id); const c = p.colours[0].name; const isTee = p.cat === 'tees'; const sib = isTee ? PRODUCTS.filter((x) => x.cat === 'tees') : MJ.siblings(p);
+      const p = byId(id); const c = p.colours[0].name; const isTee = i === 0; const sib = isTee ? TOPS.map((t) => byId((MJ.TRANS && MJ.TRANS[t]) || t)).filter(Boolean) : MJ.siblings(p);
       const opts = sizeOpts(p); const allOut = opts.every((z) => z.oos);
       return `<li class="o-row">
         <a class="o-thumb pimg" href="${MJ.purl(p.id)}"><img src="${p.colours[0].front}" alt=""></a>
