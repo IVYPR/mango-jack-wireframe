@@ -822,6 +822,7 @@
   ];
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: 'assets/looks/dad-cap-beige-beach-fishing.jpg', items: [['dad-cap-beige', 'Beige']] },
     { img: 'assets/looks/kids-ruby-rashie-ute-beach.jpg', items: [['kids-ruby-bubble-rashie', 'White']] },
     { img: 'assets/looks/ladies-cap-white-back-hug.jpg', items: [['ladies-cap-white', 'White']] },
     { img: 'assets/looks/tournament-cotton-navy-back-fishing.jpg', items: [['tournament-button-up-ripstop-navy', 'Navy']] },
