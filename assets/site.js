@@ -826,6 +826,8 @@
   const SIZE_NORM = { Small: 'S', Medium: 'M', Large: 'L', 'Extra Large': 'XL' };
   const CAT_OF = { shirts: 'tees', shorts: 'shorts', 'fishing-shirts': 'fishing', headwear: 'headwear' };
   const SHOP = window.MJ_SHOP || {};
+  // Colours kept off the site until there is a photo
+  const MJ_HIDE = ['mj-tournament-button-up-ripstop|sky blue'];
   const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const ph = (title, colour) => {
     const t = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -857,6 +859,7 @@
     const cat = ['fishing', 'shorts', 'headwear', 'tees'].find((c) => cats.includes(c)) || guess;
     const colourNames = ci > -1 ? [...new Set(s.variants.map((v) => v.o[ci]))] : [(s.title.split(' - ')[1] || 'One colour').trim()];
     for (const col of colourNames) {
+      if (MJ_HIDE.includes(h + '|' + col.toLowerCase())) continue;
       const o = OVER[h + '|' + col.toLowerCase()] || {};
       const vs = s.variants.filter((v) => ci < 0 || v.o[ci] === col);
       const stock = {}; const vid = {};
