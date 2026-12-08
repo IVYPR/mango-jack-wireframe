@@ -109,9 +109,20 @@ document.addEventListener('DOMContentLoaded', () => {
     drawSizes();
     document.getElementById('sgOpen').hidden = !sgKind(p);
 
-    const others = ['tees', 'shorts', 'headwear'].filter((c) => c !== p.cat).map((c) => PRODUCTS.find((x) => MJ.IN(x, c)));
-    const same = PRODUCTS.filter((x) => MJ.IN(x, p.cat) && x.id !== p.id).slice(0, 2);
-    document.getElementById('related').innerHTML = others.concat(same).slice(0, 4).map(tile).join('');
+    // Kids pages pair with kids gear only; adult pages leave kids gear out
+    const isKid = (x) => x.fit === 'Kids' || (x.sizes || []).some((z) => /\dY$/.test(z));
+    const inCat = (x, c) => (x.cats && x.cats.length ? x.cats : [x.cat]).includes(c);
+    const pool = PRODUCTS.filter((x) => x.id !== p.id && x.handle !== p.handle && isKid(x) === isKid(p));
+    let rel;
+    if (isKid(p)) {
+      const seen = new Set(); rel = pool.filter((x) => { const k = x.handle || x.id; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
+    } else {
+      const others = ['tees', 'shorts', 'headwear'].filter((c) => c !== p.cat).map((c) => pool.find((x) => inCat(x, c))).filter(Boolean);
+      const same = pool.filter((x) => inCat(x, p.cat) && !others.includes(x)).slice(0, 2);
+      rel = others.concat(same).slice(0, 4);
+    }
+    document.getElementById('related').innerHTML = rel.map(tile).join('');
+    document.querySelector('.related').hidden = !rel.length;
   };
 
   document.getElementById('colours').addEventListener('click', (e) => {
