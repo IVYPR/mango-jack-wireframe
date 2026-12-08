@@ -321,3 +321,21 @@ body.pad-top main{padding-top:75px}
 /* Lifestyle-first tiles in the shop grid */
 .ptile.show-look .pimg .alt{opacity:1}
 @media (hover:hover){.ptile.show-look:hover .pimg .alt{opacity:0}}
+
+.sg-open{font:inherit;font-weight:400;letter-spacing:0;text-transform:none;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sg-open[hidden]{display:none}
+dialog.sg{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:0;padding:clamp(22px,4vw,40px);background:var(--paper);color:var(--ink);overflow:auto}
+dialog.sg::backdrop{background:rgba(24,34,28,.45)}
+.sg-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.sg-hd .h2{margin:0}
+.sg-x{background:none;border:0;padding:0;font-size:12px;font-weight:500;letter-spacing:.065em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.sg-units{display:flex;gap:8px;margin-bottom:18px}
+.sg-units button{min-height:36px;padding:0 14px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.065em;text-transform:uppercase;cursor:pointer}
+.sg-units button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sg-table{overflow-x:auto;margin-bottom:28px}
+.sg-table table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+.sg-table th,.sg-table td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.sg-table thead th{font-size:12px;font-weight:500;letter-spacing:.065em;text-transform:uppercase;color:var(--ink-2)}
+.sg-table tbody th{font-weight:500}
+.sg-how p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+.sg-how b{color:var(--ink);font-weight:500}
