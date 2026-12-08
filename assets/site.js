@@ -949,8 +949,8 @@
       <nav aria-label="Footer"><a href="shop.html">Shop</a><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="#top">Back to top ↑</a></nav>
     </div>
     <div class="f2">
-      <span>1300 734 708 · <a href="#">Instagram @MangoJack_AU</a></span>
-      <span><a href="#">Privacy policy</a> · <a href="#">Refund policy</a> · <a href="#">Terms of service</a></span>
+      <span>1300 734 708 · <a href="https://www.instagram.com/mangojackau/" target="_blank" rel="noopener">Instagram @MangoJack_AU</a></span>
+      <span><a href="/policies/privacy-policy">Privacy policy</a> · <a href="/policies/refund-policy">Refund policy</a> · <a href="/policies/terms-of-service">Terms of service</a></span>
       <small>© Mango Jack 2026</small>
     </div>
   </footer>
