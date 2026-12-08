@@ -918,6 +918,7 @@
     { img: (MJ_A+'l-dad-cap-beige-driftwood.jpg'), items: [['dad-cap-beige', 'Beige']] },
     { img: (MJ_A+'l-dad-cap-navy-dashboard.jpg'), items: [['dad-cap-navy', 'Navy']] },
     { img: (MJ_A+'l-dad-cap-beige-car.jpg'), items: [['dad-cap-beige', 'Beige']] },
+    { img: (MJ_A+'l-striped-trucker-cap-navy-ruby-log.jpg'), items: [['mj-striped-trucker-cap-navy-ruby--navy-ruby', 'Navy/Ruby']] },
     { img: (MJ_A+'l-marlin-navy-beige-cord-walk.jpg'), items: [['broadwater-cord-short-beige', 'Beige']] },
     { img: (MJ_A+'l-murray-cod-laughing-navy-cord.jpg'), items: [['murray-cod-fresh-tee', 'White'], ['broadwater-cord-short-navy', 'Navy']] },
     { img: (MJ_A+'l-murray-cod-tee-line.jpg'), items: [['murray-cod-fresh-tee', 'White']] },
@@ -937,7 +938,7 @@
   };
   const wearing = (l) => l.items.map(([pid, c]) => { const p = PRODUCTS.find((x) => x.id === pid); return p ? `<a href="${purl(pid)}">${esc(p.name)}</a>` : ''; }).filter(Boolean).join(' · ');
   // Product-only campaign shots (nobody wearing them)
-  const STILL = /(mangrove-jack-tee-4wd-door|dad-cap-beige-driftwood|dad-cap-navy-dashboard|murray-cod-tee-line|sand-whiting-tee-line|fish-tees-line|gold-outline-sun-shirt-tree|outline-regfit-white-tree|kids-rashies-clothesline|tournament-cotton-white-beach-chair)\./;
+  const STILL = /(mangrove-jack-tee-4wd-door|dad-cap-beige-driftwood|dad-cap-navy-dashboard|murray-cod-tee-line|sand-whiting-tee-line|fish-tees-line|gold-outline-sun-shirt-tree|outline-regfit-white-tree|kids-rashies-clothesline|tournament-cotton-white-beach-chair|striped-trucker-cap-navy-ruby-log)\./;
   const lookTile = (l, opts = {}) => `
     <figure class="look">
       <a class="pimg" href="${purl(l.items[0][0])}"><img src="${l.img}" alt="Model wearing ${esc(l.items.map(([pid]) => (PRODUCTS.find((x) => x.id === pid) || {}).name).join(' and '))}" loading="lazy">${(() => { const p = PRODUCTS.find((x) => x.id === l.items[0][0]); const c = p && (p.colours.find((x) => x.name === l.items[0][1]) || p.colours[0]); return c && opts.flat !== false ? `<img class="alt alt-flat" src="${c.front}" alt="" loading="lazy">` : ''; })()}</a>
