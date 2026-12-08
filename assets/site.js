@@ -864,6 +864,7 @@
     { img: 'assets/looks/salmon-cord-dunes-beach.jpg', items: [['broadwater-cord-short-salmon', 'Salmon']] },
     { img: 'assets/looks/fish-tees-line.jpg', items: [['sand-whiting-tee', 'Beige'], ['murray-cod-fresh-tee', 'White'], ['mangrove-jack-tee', 'White']] },
     { img: 'assets/looks/kids-rashies-clothesline.jpg', items: [['kids-ruby-bubble-rashie', 'White'], ['kids-crabby-rashie', 'Navy'], ['kids-gold-bubble-rashie', 'Navy']] },
+    { img: 'assets/looks/kids-crabby-rashie-beach-rainbow.jpg', items: [['kids-crabby-rashie', 'Navy']] },
     { img: 'assets/looks/dad-cap-beige-beach-fishing.jpg', items: [['dad-cap-beige', 'Beige']] }
   ];
   // Looks for a product, matching colour first
