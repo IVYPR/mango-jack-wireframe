@@ -32,7 +32,7 @@ There are two parts, both in the GitHub repo **IVYPR/mango-jack-wireframe**.
 3. Replace the contents of a `shopify-theme` checkout (a git worktree is easiest) with the build output. Commit and push to `shopify-theme`.
 4. Wait 30 to 90 seconds, then check the live site. Shopify sometimes skips a file in a sync. If a change doesn't show, make a trivial edit to that file (a comment) and push again.
 
-`push-theme.sh` in the zip does steps 2 and 3. **Edit the paths at the top of it and at the top of build.py** (`SRC` and `OUT`). They point at `/home/claude/...` from the original workspace.
+`shopify-build/push-theme.sh` does steps 2 and 3. No paths need editing: both scripts work them out from where the repo is cloned. Run `shopify-build/push-theme.sh --check` first: it builds and lists the files that would change on the live theme, without pushing. Then run `shopify-build/push-theme.sh "Message"` to push live. It stops if the build is incomplete or contains an em dash.
 
 **Safer option for big changes:** in Shopify admin, duplicate the live theme, or point a draft theme at another branch. Preview it with `?preview_theme_id=<id>`, then publish. Ask Phil before you publish any theme.
 
@@ -79,6 +79,7 @@ There are two parts, both in the GitHub repo **IVYPR/mango-jack-wireframe**.
 
 - **No em dashes** in any copy on the site. Use commas, colons, middle dots or hyphens.
 - **Pushes to `shopify-theme` are live.** Say what will change before you push. After pushing, check the live site.
+- **After every publish, give Phil links:** the exact live page that changed on mangojack.com.au (product page, shop page or home), the matching staging page, and the GitHub commit. Check the live link shows the change first.
 - **Never type passwords or verification codes.** Phil signs in to Shopify and GitHub himself.
 - Don't publish themes, change store settings (shipping, payments, users) or delete anything without Phil's clear yes.
 - To roll back, publish the backup theme from Online Store › Themes.

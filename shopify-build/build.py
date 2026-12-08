@@ -1,5 +1,9 @@
-import os, re, shutil, json, zipfile
-SRC='/home/claude/mango-jack-wireframe'; OUT='/home/claude/mj-theme'
+import os, re, shutil, json, zipfile, tempfile
+# Paths are worked out from this script's location, so nothing needs editing.
+BUILD=os.path.dirname(os.path.abspath(__file__))   # shopify-build/ (templates, layout, settings)
+SRC=os.path.dirname(BUILD)                          # repo root (staging site)
+OUT=os.environ.get('MJ_OUT', os.path.join(os.path.dirname(SRC), 'mj-theme'))  # build output
+TMP=tempfile.mkdtemp()
 NETLIFY='https://mango-jack-staging-site.netlify.app/'
 shutil.rmtree(OUT, ignore_errors=True)
 for d in ['layout','templates','templates/customers','sections','snippets','assets','config','locales']: os.makedirs(f'{OUT}/{d}')
@@ -43,7 +47,7 @@ MAP={'murray-cod-fresh-tee':'murray-cod-fresh-tee','sand-whiting-tee':'sand-whit
  'gold-outline-ls-sun-shirt':'mj-gold-outline-ls-sun-shirt','ruby-outline-ls-sun-shirt':'mj-ruby-outline-ls-sun-shirt',
  'outline-logo-regfit-tee-white':'mj-outline-logo-regfit-tee','outline-logo-regfit-tee-navy':'mj-outline-logo-regfit-tee','marlin-compass-oversize-tee-white':'marlin-compass-oversize-tee','marlin-compass-oversize-tee-navy':'marlin-compass-oversize-tee','ladies-cap-pink':'mj-ladies-pink-cap','ladies-cap-white':'mj-ladies-white-cap','kids-crabby-tee':'mj-crabby-kids-tee','kids-gold-outline-tee':'mj-kids-gold-outline-tee','kids-ruby-bubble-tee':'mj-kids-ruby-bubble-tee','kids-ruby-bubble-rashie':'mj-kids-ruby-bubble-rashie','kids-crabby-rashie':'mj-crabby-kids-rashie',
  'protect-flex-game-boat-hoodie':'mj-protect-flex-game-boat-hoodie','kids-crabby-ls-sun-shirt':'mj-kids-crabby-ls-sun-shirt'}
-json.dump(MAP, open('/home/claude/mj-theme-build/map.json','w'), indent=1)
+json.dump(MAP, open(BUILD+'/map.json','w'), indent=1)
 EXTRA={'mj-ls-button-up-nbp-cotton':{'white':'ls-button-up-nbp-cotton-white'},'mj-broadwater-ladies-cord-short':{'beige':'ladies-broadwater-cord-short-beige','navy':'ladies-broadwater-cord-short-navy','salmon':'ladies-broadwater-cord-short-salmon'},'mj-striped-trucker-cap-navy-ruby':{'navy/ruby':'striped-trucker-cap-navy-ruby','navy-ruby':'striped-trucker-cap-navy-ruby','one colour':'striped-trucker-cap-navy-ruby'},'mj-striped-trucker-cap-navy-ruby-copy':{'orange/grey':'striped-trucker-cap-orange-grey','orange-grey':'striped-trucker-cap-orange-grey','one colour':'striped-trucker-cap-orange-grey'},'land-rover-beach-oversize-tee-1':{'white':'land-rover-beach-oversize-tee-white-r2'},'coral-trout-tournament-tee':{'white':'coral-trout-tournament-tee-white-r2'},'mango-jack-assassin-tee-youth':{'white':'mangrove-jack-assassin-tee-youth-white'},'mj-terry-towel-short':{'navy':'terry-towel-short-navy'},
  'noosa-north-reef-tee-1':{'white':'noosa-north-reef-tee-white-r2'},'mj-offshore-fishing-club-tee':{'navy':'offshore-fishing-club-tee-navy-r2'},
  'mj-large-outline-regfit-tee':{'white':'large-outline-regfit-tee-white'},'sand-whiting-ghost-tee-youth':{'beige':'kids-sand-whiting-tee-cream'},
@@ -201,7 +205,7 @@ s=[x.replace("PRODUCTS.find((x) => x.id === location.hash.slice(1)) || PRODUCTS.
      .replace("const p = current; const list = p.sizes || SIZES[p.cat];","const p = current; const list = Object.keys((p.vid || {})[colour] || {});")
      .replace("window.addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });\n  render();","if (!MJ.pdpId()) return; render();")
    for x in s]
-fallback = open('/home/claude/mj-theme-build/pdp_fallback.liquid').read()
+fallback = open(BUILD+'/pdp_fallback.liquid').read()
 main=html_paths(links(m))
 body=("{%- assign mj_ids = '"+','.join(sorted(set(MAP.values())))+"' | split: ',' -%}\n{%- if true -%}\n<script>window.MJ_PDP = {{ product.handle | json }};</script>\n"
       +main+'\n'+wrap_scripts(s)+"{%- else -%}\n"+fallback+"\n{%- endif -%}\n")
@@ -219,21 +223,21 @@ form=('{%- form \'contact\', id: \'cForm\' -%}\n'
  '        <button class="btn" type="submit">Send message <span aria-hidden="true">→</span></button>\n{%- endform -%}')
 m=re.sub(r'<form id="cForm".*?</form>', lambda _: form, m, flags=re.S)
 tmpl('page.contact.liquid',m,[],h)
-os.rename(f'{OUT}/templates/page.our-story.liquid', '/tmp/os.liquid'); os.rename(f'{OUT}/templates/page.contact.liquid', '/tmp/ct.liquid')
+os.rename(f'{OUT}/templates/page.our-story.liquid', TMP+'/os.liquid'); os.rename(f'{OUT}/templates/page.contact.liquid', TMP+'/ct.liquid')
 generic='<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:760px"><span class="label">Mango Jack</span><h1 class="h2" style="margin-bottom:24px">{{ page.title }}</h1><div class="copy rte">{{ page.content }}</div></div></main>\n'
-open(f'{OUT}/templates/page.liquid','w').write("{%- case page.handle -%}\n{%- when 'our-story', 'about', 'about-us' -%}\n"+open('/tmp/os.liquid').read()+"\n{%- when 'contact' -%}\n"+open('/tmp/ct.liquid').read()+"\n{%- else -%}\n"+generic+"{%- endcase -%}\n")
+open(f'{OUT}/templates/page.liquid','w').write("{%- case page.handle -%}\n{%- when 'our-story', 'about', 'about-us' -%}\n"+open(TMP+'/os.liquid').read()+"\n{%- when 'contact' -%}\n"+open(TMP+'/ct.liquid').read()+"\n{%- else -%}\n"+generic+"{%- endcase -%}\n")
 if False: open(f'{OUT}/templates/page.liquid','w').write('<main id="main"><div class="wrap" style="padding:clamp(40px,6vw,90px) 0;max-width:760px"><span class="label">Mango Jack</span><h1 class="h2" style="margin-bottom:24px">{{ page.title }}</h1><div class="copy rte">{{ page.content }}</div></div></main>\n')
 for f in ['cart','search','404','list-collections','blog','article','password','gift_card','customers/account','customers/login','customers/order','customers/register','customers/addresses','customers/activate_account','customers/reset_password']:
-    src=f'/home/claude/mj-theme-build/tpl/{f}.liquid'
+    src=f'{BUILD}/tpl/{f}.liquid'
     if os.path.exists(src): shutil.copy(src, f'{OUT}/templates/{f}.liquid')
 
 # ---------- layout ----------
-lay=open('/home/claude/mj-theme-build/theme.liquid').read()
+lay=open(BUILD+'/theme.liquid').read()
 lay=lay.replace('__HANDLES__', ','.join(sorted(set(MAP.values()))))
 open(f'{OUT}/layout/theme.liquid','w').write(lay)
-shutil.copy('/home/claude/mj-theme-build/password.liquid', f'{OUT}/layout/password.liquid')
+shutil.copy(BUILD+'/password.liquid', f'{OUT}/layout/password.liquid')
 for f in ['config/settings_schema.json','config/settings_data.json','locales/en.default.json']:
-    shutil.copy('/home/claude/mj-theme-build/'+f.split('/')[-1], f'{OUT}/{f}')
+    shutil.copy(BUILD+'/'+f.split('/')[-1], f'{OUT}/{f}')
 # em dash guard
 for root,_,files in os.walk(OUT):
     for f in files:
@@ -241,7 +245,7 @@ for root,_,files in os.walk(OUT):
             t=open(os.path.join(root,f)).read()
             if '—' in t: print('EM DASH in', f)
 # zip
-z='/home/claude/mj-theme-build/mango-jack-ivy-theme.zip'
+z=OUT+'.zip'
 with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as zf:
     for root,_,files in os.walk(OUT):
         for f in files: p=os.path.join(root,f); zf.write(p, os.path.relpath(p,OUT))

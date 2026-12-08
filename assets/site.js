@@ -841,6 +841,7 @@
     { img: 'assets/looks/game-boat-hoodie-sunset-carry.jpg', items: [['protect-flex-game-boat-hoodie', 'White']] },
     { img: 'assets/looks/game-boat-hoodie-shell-kids.jpg', items: [['protect-flex-game-boat-hoodie', 'White']] },
     { img: 'assets/looks/navy-cord-murray-wall.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
+    { img: 'assets/looks/game-boat-hoodie-sunset-carry.jpg', items: [['broadwater-cord-short-navy', 'Navy']] },
     { img: 'assets/looks/sand-whiting-sunset-fishing.jpg', items: [['sand-whiting-tee', 'Beige']] },
     { img: 'assets/looks/mangrove-jack-tee-4wd-door.jpg', items: [['mangrove-jack-tee', 'White']] },
     { img: 'assets/looks/beige-cord-detail-riverbank.jpg', items: [['broadwater-cord-short-beige', 'Beige']] },
