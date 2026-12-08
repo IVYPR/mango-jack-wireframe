@@ -18,7 +18,7 @@
         <div class="chips" id="colours" role="group" aria-label="Colour"></div>
       </div>
       <div>
-        <span class="opt-label">Size <a href="/pages/contact#faq">Size guide</a></span>
+        <span class="opt-label">Size <button class="sg-open" type="button" id="sgOpen" aria-haspopup="dialog">Size guide</button></span>
         <div class="chips" id="sizes" role="group" aria-label="Size"></div>
       </div>
       <button class="btn" type="button" data-add>Add to bag <span aria-hidden="true">→</span></button>
@@ -54,6 +54,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sel && sel.dataset.oos) document.querySelector('[data-add]').firstChild.textContent = 'Notify me when back ';
   };
   let current, colour;
+
+  // Size guide, carried over from the previous store theme
+  const SG = {
+    tops: { cols: ['Chest', 'Length', 'Sleeve', 'Shoulder'], rows: { XS: [96, 70, 21, 44], S: [101, 72, 22, 46], M: [106, 74, 23, 48], L: [111, 76, 24, 50], XL: [116, 78, 25, 52], '2XL': [121, 80, 26, 54] },
+      how: '<span class="label">How to measure</span><p><b>Chest.</b> Measure around the fullest part of your chest, under your arms.</p><p><b>Length.</b> Measure from the top of your shoulder down to the bottom hem.</p><p><b>Sleeve.</b> Measure from the shoulder point down to the edge of the sleeve cuff.</p><p><b>Fit tip.</b> Our garments are cut with a relaxed coastal fit. If you are between sizes or prefer a looser feel, we recommend one size up.</p>' },
+    shorts: { cols: ['Waist', 'Hips', 'Shorts length'], rows: { XS: [[62, 70], [82, 88], 42], S: [[71, 76], [89, 94], 43], M: [[77, 80], [95, 98], 45], L: [[81, 86], [99, 104], 46], XL: [[87, 92], [105, 110], 47], '2XL': [[93, 98], [111, 116], 49], '3XL': [[99, 102], [117, 120], 50], '4XL': [[103, 106], [121, 124], 51], '5XL': [[107, 110], [125, 128], 52] },
+      how: '<span class="label">How to measure</span><p>Grab a soft tape measure. It only takes a minute.</p><p><b>Waist.</b> Wrap the tape around your waist where you normally wear your shorts, around belly button level.</p><p><b>Hips.</b> Feet together, then measure around the fullest part of your hips and seat.</p><p><b>Handy tips.</b> Keep the tape level and snug, not tight, and measure over undies or light clothes. These shorts are designed to sit loose and easy, so if you are between sizes or prefer a roomier feel, we recommend sizing up.</p>' }
+  };
+  let sgUnit = 'cm';
+  const sgKind = (p) => { const cats = p.cats && p.cats.length ? p.cats : [p.cat]; const sizes = p.sizes || []; if (cats.includes('headwear') || p.fit === 'Kids' || sizes.some((z) => /\dY$/.test(z)) || !sizes.some((z) => /^(XS|S|M|L|XL|\dXL)$/.test(z)) && p.sizes) return null; return cats.includes('shorts') ? 'shorts' : 'tops'; };
+  const sgVal = (v) => { const f = (n) => sgUnit === 'cm' ? n : (n / 2.54).toFixed(1).replace(/\.0$/, ''); const u = sgUnit === 'cm' ? ' cm' : '"'; return Array.isArray(v) ? f(v[0]) + '–' + f(v[1]) + u : f(v) + u; };
+  const sgDraw = () => {
+    const g = SG[sgKind(current)]; if (!g) return;
+    document.getElementById('sgTable').innerHTML = `<table><thead><tr><th scope="col">Size</th>${g.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${Object.entries(g.rows).map(([z, v]) => `<tr><th scope="row">${z}</th>${v.map((x) => `<td>${sgVal(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    document.getElementById('sgHow').innerHTML = g.how;
+    document.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === sgUnit));
+  };
+  const sgDlg = document.getElementById('sizeGuide');
+  document.getElementById('sgOpen').addEventListener('click', () => { sgDraw(); sgDlg.showModal(); });
+  sgDlg.addEventListener('click', (e) => { if (e.target === sgDlg || e.target.closest('[data-sg-close]')) sgDlg.close(); const u = e.target.closest('[data-unit]'); if (u) { sgUnit = u.dataset.unit; sgDraw(); } });
   const picker = MJ.sizePicker(document.getElementById('buy'), () => current.id, () => colour);
 
   const drawGallery = () => {
@@ -81,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : p.colours.map((c, i) => `<button class="chip" type="button" data-colour aria-pressed="${i === 0}">${esc(c.name)}</button>`).join('');
     document.getElementById('colName').textContent = colour;
     drawSizes();
+    document.getElementById('sgOpen').hidden = !sgKind(p);
 
     const others = ['tees', 'shorts', 'headwear'].filter((c) => c !== p.cat).map((c) => PRODUCTS.find((x) => MJ.IN(x, c)));
     const same = PRODUCTS.filter((x) => MJ.IN(x, p.cat) && x.id !== p.id).slice(0, 2);
