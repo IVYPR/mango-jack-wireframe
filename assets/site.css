@@ -339,3 +339,5 @@ dialog.sg::backdrop{background:rgba(24,34,28,.45)}
 .sg-table tbody th{font-weight:500}
 .sg-how p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
 .sg-how b{color:var(--ink);font-weight:500}
+
+.story-photo{aspect-ratio:3/2;max-height:100vh;width:100%}
