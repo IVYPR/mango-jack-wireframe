@@ -958,7 +958,7 @@
   <aside class="panel drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
     <div class="drawer-hd"><span class="label" style="margin:0">Bag (<span id="bagCount2">0</span>)</span><button class="navlink" type="button" data-close>Close ✕</button></div>
     <div class="drawer-bd">
-      <p class="small">Complimentary standard delivery within Australia</p>
+      <p class="small">Shipping calculated at checkout</p>
       <div id="bagItems"></div>
       <div><span class="label">Complete the look</span><div class="cl" id="bagCl"></div></div>
     </div>
