@@ -882,6 +882,7 @@
 
   // On-body model shots (AI-generated), each tagged with the products and colours it shows
   const LOOKS = [
+    { img: (MJ_A+'l-os-outline-tee-white-beach-arms.jpg'), items: [['mj-outline-logo-oversized-tee--white', 'White']] },
     { img: (MJ_A+'l-kids-crab-tee-driftwood-balance.jpg'), items: [['kids-crabby-tee', 'Azure Blue']] },
     { img: (MJ_A+'l-ladies-navy-cord-riverbank.jpg'), items: [['mj-broadwater-ladies-cord-short--navy', 'Navy']] },
     { img: (MJ_A+'l-dad-cap-sky-blue-riverbank-hug.jpg'), items: [['dad-cap-sky-blue', 'Sky Blue']] },
