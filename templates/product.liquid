@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let sgUnit = 'cm';
   const hasTag = (p, tag) => (p.tags || []).some((t) => String(t).trim().toLowerCase() === tag);
   const sgKind = (p) => { if (hasTag(p, 'size-guide-shorts-ladies')) return 'shortsLadies'; const cats = p.cats && p.cats.length ? p.cats : [p.cat]; const sizes = p.sizes || []; if (cats.includes('headwear') || p.fit === 'Kids' || sizes.some((z) => /\dY$/.test(z)) || !sizes.some((z) => /^(XS|S|M|L|XL|\dXL|L\d+)$/.test(z)) && p.sizes) return null; return cats.includes('shorts') ? 'shorts' : 'tops'; };
-  const sgVal = (v) => { if (v && typeof v === 'object' && !Array.isArray(v)) return v[sgUnit]; if (typeof v === 'string') return v; const f = (n) => sgUnit === 'cm' ? n : (n / 2.54).toFixed(1).replace(/\.0$/, ''); const u = sgUnit === 'cm' ? ' cm' : ''; return Array.isArray(v) ? f(v[0]) + ' - ' + f(v[1]) + u : f(v) + u; };
+  const sgVal = (v) => { if (v && typeof v === 'object' && !Array.isArray(v)) return v[sgUnit]; if (typeof v === 'string') return v; const f = (n) => sgUnit === 'cm' ? n : (n / 2.54).toFixed(1).replace(/\.0$/, ''); const u = sgUnit === 'cm' ? ' cm' : ''; return Array.isArray(v) ? f(v[0]) + '-' + f(v[1]) + u : f(v) + u; };
   const sgDraw = () => {
     const kind = sgKind(current);
     const g = SG[kind]; if (!g) return;
