@@ -1,50 +1,76 @@
-{%- assign mj_ids = 'mangrove-jack-assassin-tee,marlin-compass-oversize-tee,mj-beige-dad-cap,mj-broadwater-cord-short,mj-crabby-kids-rashie,mj-crabby-kids-tee,mj-gold-outline-ls-sun-shirt,mj-kids-crabby-ls-sun-shirt,mj-kids-gold-outline-tee,mj-kids-ruby-bubble-rashie,mj-kids-ruby-bubble-tee,mj-ladies-pink-cap,mj-ladies-white-cap,mj-navy-dad-cap,mj-outline-logo-regfit-tee,mj-protect-flex-game-boat-hoodie,mj-ruby-outline-ls-sun-shirt,mj-sky-blue-dad-cap,mj-tournament-button-up-cotton,mj-tournament-button-up-ripstop,murray-cod-fresh-tee,sand-whiting-ghost-tee-1' | split: ',' -%}
+{%- assign mj_ids = 'mangrove-jack-assassin-tee,marlin-compass-oversize-tee,mj-beige-dad-cap,mj-broadwater-cord-short,mj-crabby-kids-rashie,mj-crabby-kids-tee,mj-gold-outline-ls-sun-shirt,mj-kids-crabby-ls-sun-shirt,mj-kids-gold-outline-tee,mj-kids-ruby-bubble-rashie,mj-kids-ruby-bubble-tee,mj-ladies-pink-cap,mj-ladies-white-cap,mj-navy-dad-cap,mj-outline-logo-regfit-tee,mj-protect-flex-game-boat-hoodie,mj-ruby-outline-ls-sun-shirt,mj-sky-blue-dad-cap,mj-tournament-button-up-cotton,mj-tournament-button-up-ripstop,murray-cod-fresh-tee,sand-whiting-ghost-tee-1'
+  | split: ','
+-%}
 {%- if true -%}
-<script>window.MJ_PDP = {{ product.handle | json }};</script>
-<main id="main">
-  <div class="wrap pdp-page" style="position:relative">
-    <div class="gallery" id="gallery"></div>
+  <script>
+    window.MJ_PDP = {{ product.handle | json }};
+  </script>
+  <main id="main">
+    <div class="wrap pdp-page" style="position:relative">
+      <div class="gallery" id="gallery"></div>
 
-    <div class="pinfo" id="buy">
-      <nav class="small crumbs" aria-label="Breadcrumb"><a href="/collections/all">Shop</a> / <a href="/collections/all" id="crumbCat">Category</a></nav>
-      <div>
-        <span class="label" id="pTag">Unisex</span>
-        <h1 id="pName">Product</h1>
-      </div>
-      <div><span id="pPrice">[$PRICE]</span> AUD</div>
-      <p class="copy" id="pDesc"></p>
-      <div>
-        <span class="opt-label">Colour · <span id="colName" style="margin-right:auto;margin-left:6px"></span></span>
-        <div class="chips" id="colours" role="group" aria-label="Colour"></div>
-      </div>
-      <div>
-        <span class="opt-label">Size <button class="sg-open" type="button" id="sgOpen" aria-haspopup="dialog">Size guide</button></span>
-        <div class="chips" id="sizes" role="group" aria-label="Size"></div>
-      </div>
-      <button class="btn" type="button" data-add>Add to bag <span aria-hidden="true">→</span></button>
-      <p class="small">Shipping calculated at checkout · Easy returns</p>
-      <div class="acc">
-        <details open><summary>Fabric and fit</summary><p id="pDetails"></p></details>
-        <details><summary>Delivery and returns</summary><p>Standard and express delivery Australia-wide, calculated at checkout. Returns accepted within 30 days of delivery. See the <a href="/policies/refund-policy">refund policy</a> for details.</p></details>
+      <div class="pinfo" id="buy">
+        <nav class="small crumbs" aria-label="Breadcrumb">
+          <a href="/collections/all">Shop</a> / <a href="/collections/all" id="crumbCat">Category</a>
+        </nav>
+        <div>
+          <span class="label" id="pTag">Unisex</span>
+          <h1 id="pName">Product</h1>
+        </div>
+        <div><span id="pPrice">[$PRICE]</span> AUD</div>
+        <p class="copy" id="pDesc"></p>
+        <div>
+          <span class="opt-label">Colour · <span id="colName" style="margin-right:auto;margin-left:6px"></span></span>
+          <div class="chips" id="colours" role="group" aria-label="Colour"></div>
+        </div>
+        <div>
+          <span class="opt-label"
+            >Size <button class="sg-open" type="button" id="sgOpen" aria-haspopup="dialog">Size guide</button></span
+          >
+          <div class="chips" id="sizes" role="group" aria-label="Size"></div>
+        </div>
+        <button class="btn" type="button" data-add>Add to bag <span aria-hidden="true">→</span></button>
+        <p class="small">Shipping calculated at checkout · Easy returns</p>
+        <div class="acc">
+          <details open>
+            <summary>Fabric and fit</summary>
+            <p id="pDetails"></p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>
+              Standard and express delivery Australia-wide, calculated at checkout. Returns accepted within 30 days of
+              delivery. See the <a href="/policies/refund-policy">refund policy</a> for details.
+            </p>
+          </details>
+        </div>
       </div>
     </div>
-  </div>
 
-  <section class="wrap related" aria-labelledby="relH">
-    <div class="row-hd">
-      <div><span class="label">Pairs well with</span><h2 class="h2" id="relH">Complete the look</h2></div>
-      <a class="textlink" href="/collections/all">Shop all <span aria-hidden="true">↗︎</span></a>
-    </div>
-    <div class="pgrid" id="related"></div>
-  </section>
-<dialog class="sg" id="sizeGuide" aria-labelledby="sgH">
-  <div class="sg-hd"><h2 class="h2" id="sgH">Size guide</h2><button type="button" class="sg-x" data-sg-close aria-label="Close size guide">Close ✕</button></div>
-  <div class="sg-units" role="group" aria-label="Units"><button type="button" data-unit="cm" aria-pressed="true">CM</button><button type="button" data-unit="in" aria-pressed="false">Inches</button></div>
-  <div class="sg-table" id="sgTable"></div>
-  <div class="sg-how" id="sgHow"></div>
-</dialog>
-</main>
-<script>
+    <section class="wrap related" aria-labelledby="relH">
+      <div class="row-hd">
+        <div>
+          <span class="label">Pairs well with</span>
+          <h2 class="h2" id="relH">Complete the look</h2>
+        </div>
+        <a class="textlink" href="/collections/all">Shop all <span aria-hidden="true">↗︎</span></a>
+      </div>
+      <div class="pgrid" id="related"></div>
+    </section>
+    <dialog class="sg" id="sizeGuide" aria-labelledby="sgH">
+      <div class="sg-hd">
+        <h2 class="h2" id="sgH">Size guide</h2>
+        <button type="button" class="sg-x" data-sg-close aria-label="Close size guide">Close ✕</button>
+      </div>
+      <div class="sg-units" role="group" aria-label="Units">
+        <span class="sg-units-lbl">Units:</span><button type="button" data-unit="cm" aria-pressed="true">CM</button
+        ><button type="button" data-unit="in" aria-pressed="false">Inches</button>
+      </div>
+      <div class="sg-table" id="sgTable"></div>
+      <div class="sg-how" id="sgHow"></div>
+    </dialog>
+  </main>
+  <script>
 document.addEventListener('DOMContentLoaded', () => {
 {
   const { PRODUCTS, CATS, CAT_LONG, tile, esc } = MJ;
@@ -90,7 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const sgDraw = () => {
     const kind = sgKind(current);
     const g = SG[kind]; if (!g) return;
-    document.getElementById('sgTable').innerHTML = `<table><thead><tr><th scope="col">Size</th>${g.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${Object.entries(g.rows).map(([z, v]) => `<tr><th scope="row">${z}</th>${v.map((x) => `<td>${sgVal(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const sizes = Object.keys(g.rows);
+    document.getElementById('sgTable').innerHTML = `<table><thead><tr><th scope="col">Measurement</th>${sizes.map((z) => `<th scope="col">${z}</th>`).join('')}</tr></thead><tbody>${g.cols.map((c, ci) => `<tr><th scope="row">${c}</th>${sizes.map((z) => `<td>${sgVal(g.rows[z][ci])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const imgUrl = kind === 'shorts' && current.handle === 'mj-broadwater-cord-short' ? {{ 'how-to-measure-shorts.jpg' | asset_url | json }} : '';
     document.getElementById('sgHow').innerHTML = imgUrl ? `<img src="${imgUrl}" alt="How to measure guide" style="width:100%;height:auto" loading="lazy">` : g.how;
     document.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === sgUnit));
@@ -155,20 +182,55 @@ document.addEventListener('DOMContentLoaded', () => {
 }
 
 });
-</script>
+  </script>
 {%- else -%}
-<main id="main"><div class="wrap pdp-page" style="position:relative">
-  <div class="gallery">{%- for img in product.images -%}<div class="pimg"><img src="{{ img | image_url: width: 1200 }}" alt="{{ img.alt | default: product.title | escape }}" loading="lazy"></div>{%- endfor -%}</div>
-  <div class="pinfo">
-    <nav class="small crumbs" aria-label="Breadcrumb"><a href="/collections/all">Shop</a></nav>
-    <h1>{{ product.title }}</h1>
-    <div>{{ product.price | money }} AUD</div>
-    <div class="copy">{{ product.description }}</div>
-    {%- form 'product', product -%}
-      <div class="field"><label for="v">Option</label><select id="v" name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} · Sold out{% endunless %}</option>{%- endfor -%}</select></div>
-      <button class="btn" type="submit"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %} <span aria-hidden="true">→</span></button>
-    {%- endform -%}
-  </div>
-</div></main>
-
+  <main id="main">
+    <div class="wrap pdp-page" style="position:relative">
+      <div class="gallery">
+        {%- for img in product.images -%}
+          <div class="pimg">
+            <img
+              src="{{ img | image_url: width: 1200 }}"
+              alt="{{ img.alt | default: product.title | escape }}"
+              loading="lazy"
+            >
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="pinfo">
+        <nav class="small crumbs" aria-label="Breadcrumb"><a href="/collections/all">Shop</a></nav>
+        <h1>{{ product.title }}</h1>
+        <div>{{ product.price | money }} AUD</div>
+        <div class="copy">{{ product.description }}</div>
+        {%- form 'product', product -%}
+          <div class="field">
+            <label for="v">Option</label
+            ><select id="v" name="id">
+              {%- for v in product.variants -%}
+                <option
+                  value="{{ v.id }}"
+                  {% unless v.available %}
+                    disabled
+                  {% endunless %}
+                >
+                  {{ v.title -}}
+                  {%- unless v.available %} · Sold out{% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+          <button
+            class="btn"
+            type="submit"
+            {% unless product.available %}
+              disabled
+            {% endunless %}
+          >
+            {% if product.available %}Add to bag{% else %}Sold out{% endif %}
+            <span aria-hidden="true">→</span>
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </main>
 {%- endif -%}
