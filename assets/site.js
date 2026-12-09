@@ -871,7 +871,7 @@
         price: s.price / 100, sizes, stock: { [col]: stock }, vid: { [col]: vid },
         desc: o.desc || s.desc || '', fabric: o.fabric,
         fit: o.fit || (sizes.some((z) => /\dY$/.test(z)) ? 'Kids' : /ladies/i.test(s.title) ? "Ladies'" : undefined),
-        tag: o.tag, group: colourNames.length > 1 ? h : o.group,
+        tag: o.tag, tags: s.tags || [], group: colourNames.length > 1 ? h : o.group,
       });
     }
   }
