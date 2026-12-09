@@ -48,7 +48,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 {
   const { PRODUCTS, CATS, CAT_LONG, tile, esc } = MJ;
-  const SIZES = { tees: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], shorts: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], headwear: ['One size'], fishing: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] };
+  const SIZES = { tees: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'], shorts: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL, L6'], headwear: ['One size'], fishing: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'] };
   const inStock = (p, col, size) => !!(p.stock && p.stock[col] && p.stock[col][size]);
   const drawSizes = () => {
     const p = current; const list = Object.keys((p.vid || {})[colour] || {});
