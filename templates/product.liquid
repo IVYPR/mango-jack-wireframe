@@ -31,6 +31,10 @@
         </div>
         <button class="btn" type="button" data-add>Add to bag <span aria-hidden="true">→</span></button>
         <p class="small">Shipping calculated at checkout · Easy returns</p>
+        <div class="holiday-shipping" role="note">
+          <strong>HOLIDAY SHIPPING:</strong> Order by 20 Dec to ship before our break. Orders placed after that will
+          ship from 4 Jan.
+        </div>
         <div class="acc">
           <details open>
             <summary>Fabric and fit</summary>
@@ -95,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       how: '<span class="label">How to measure</span><p>Grab a soft tape measure. It only takes a minute.</p><p><b>Waist.</b> Wrap the tape around your waist where you normally wear your shorts, around belly button level.</p><p><b>Hips.</b> Feet together, then measure around the fullest part of your hips and seat.</p><p><b>Handy tips.</b> Keep the tape level and snug, not tight, and measure over undies or light clothes. These shorts are designed to sit loose and easy, so if you are between sizes or prefer a roomier feel, we recommend sizing up.</p>' },
     shortsLadies: {
       cols: ['Waist', 'Hips', 'Side length'],
-      rows: {
+      rows: {   
         L6: [{ cm: '62-70 cm', in: '24.5-27.5' }, { cm: '82-88 cm', in: '32.5-34.5' }, { cm: '32 cm', in: '12.6' }],
         L8: [{ cm: '71-76 cm', in: '28-30' }, { cm: '89-94 cm', in: '35-37' }, { cm: '33 cm', in: '13' }],
         L10: [{ cm: '77-80 cm', in: '30.5-31.5' }, { cm: '95-98 cm', in: '37.5-38.5' }, { cm: '35 cm', in: '13.8' }],
@@ -230,6 +234,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <span aria-hidden="true">→</span>
           </button>
         {%- endform -%}
+        <div class="holiday-shipping" role="note">
+          <strong>HOLIDAY SHIPPING:</strong> Order by 20 Dec to ship before our break. Orders placed after that will
+          ship from 4 Jan.
+        </div>
       </div>
     </div>
   </main>
