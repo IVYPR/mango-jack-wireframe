@@ -1073,6 +1073,14 @@ body.pad-top main {
   color: var(--ink-2)
 }
 
+#faq > .label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .08em;
+  margin-bottom: 18px;
+}
+
 @media (max-width:1000px) {
   .pgrid {
     grid-template-columns: repeat(3, minmax(0, 1fr))
