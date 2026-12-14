@@ -122,7 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const g = SG[kind]; if (!g) return;
     const sizes = Object.keys(g.rows);
     document.getElementById('sgTable').innerHTML = `<table><thead><tr><th scope="col">Measurement</th>${sizes.map((z) => `<th scope="col">${z}</th>`).join('')}</tr></thead><tbody>${g.cols.map((c, ci) => `<tr><th scope="row">${c}</th>${sizes.map((z) => `<td>${sgVal(g.rows[z][ci])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    const imgUrl = kind === 'shorts' && current.handle === 'mj-broadwater-cord-short' ? {{ 'how-to-measure-shorts.jpg' | asset_url | json }} : '';
+    const isMensTee = kind === 'tops' && current.cat === 'tees' && current.fit !== "Ladies'" && !/ladies|women|button|polo|hoodie|sun shirt|rashie|kaftan/i.test(current.name);
+    const imgUrl = kind === 'shorts' && current.handle === 'mj-broadwater-cord-short'
+      ? {{ 'how-to-measure-shorts.jpg' | asset_url | json }}
+      : (isMensTee ? {{ 'how-to-measure-tees.jpg' | asset_url | json }} : '');
     document.getElementById('sgHow').innerHTML = imgUrl ? `<img src="${imgUrl}" alt="How to measure guide" style="width:100%;height:auto" loading="lazy">` : g.how;
     document.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === sgUnit));
   };
