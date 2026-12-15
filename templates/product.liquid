@@ -36,10 +36,17 @@
           ship from 4 Jan.
         </div>
         <div class="acc">
-          <details open>
-            <summary>Fabric and fit {{ product.title }}</summary>
+
+          {% if product.metafields.custom.fabric_and_fit != blank %}
+            <details open>
+              <summary>Fabric and fit</summary>
+              <p id="pDetails">{{ product.metafields.custom.fabric_and_fit | metafield_tag }}</p>
+            </details>
+          {% endif %}
+          {% comment %} <details open>
+            <summary>Fabric and fit</summary>
             <p id="pDetails"></p>
-          </details>
+          </details> {% endcomment %}
           <details>
             <summary>Delivery and returns</summary>
             <p>
