@@ -40,7 +40,7 @@
           {% if product.metafields.custom.fabric_and_fit != blank %}
             <details open>
               <summary>Fabric and fit</summary>
-              <p id="pDetails">{{ product.metafields.custom.fabric_and_fit | metafield_tag }}</p>
+              <p id="">{{ product.metafields.custom.fabric_and_fit | metafield_tag }}</p>
             </details>
           {% endif %}
           {% comment %} <details open>
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('pPrice').textContent = MJ.priceText(p);
     document.getElementById('pTag').textContent = (p.tag ? p.tag + ' · ' : '') + (p.fit || (p.cat === 'headwear' ? 'Headwear' : 'Unisex'));
     document.getElementById('pDesc').textContent = p.desc || '[Product description to come from the Shopify listing]';
-    document.getElementById('pDetails').textContent = p.fabric || (p.cat === 'headwear' ? 'One size.' : '[Fabric and weight to come]');
+    {% comment %} document.getElementById('pDetails').textContent = p.fabric || (p.cat === 'headwear' ? 'One size.' : '[Fabric and weight to come]'); {% endcomment %}
     const cc = document.getElementById('crumbCat'); cc.textContent = CAT_LONG[p.cat]; cc.href = '/collections/all#' + p.cat;
 
     drawGallery();
