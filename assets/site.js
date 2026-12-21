@@ -827,7 +827,7 @@
   const CAT_OF = { shirts: 'tees', shorts: 'shorts', 'fishing-shirts': 'fishing', headwear: 'headwear' };
   const SHOP = window.MJ_SHOP || {};
   // Colours kept off the site until there is a photo
-  const MJ_HIDE = [];
+  const MJ_HIDE = ['mj-tournament-button-up-ripstop|Sky Blue'];
   const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const ph = (title, colour) => {
     const t = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
