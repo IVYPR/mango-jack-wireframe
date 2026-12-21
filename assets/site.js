@@ -827,8 +827,23 @@
   const CAT_OF = { shirts: 'tees', shorts: 'shorts', 'fishing-shirts': 'fishing', headwear: 'headwear' };
   const SHOP = window.MJ_SHOP || {};
   // Colours kept off the site until there is a photo
-  const MJ_HIDE = ['mj-tournament-button-up-ripstop|Sky Blue'];
+  const MJ_HIDE = [];
   const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const shopColourImgs = (s, vs, col, singleColour) => {
+    const colLow = col.toLowerCase();
+    const colSlug = slug(col);
+    const re = colSlug ? new RegExp('(^|[^a-z0-9])' + colSlug.replace(/-/g, '[-_]?') + '([^a-z0-9]|$)') : null;
+    const matchesCol = (im) => {
+      const alt = String((im && im.a) || '').toLowerCase();
+      const file = (String((im && im.u) || '').toLowerCase().split('?')[0].split('/').pop() || '');
+      return !!(alt && alt.includes(colLow)) || !!(re && re.test(file));
+    };
+    const vImgs = vs.map((v) => v.img).filter(Boolean);
+    const gImgs = (s.imgs || []).filter(matchesCol).map((im) => im.u).filter(Boolean);
+    const out = [...new Set(vImgs.concat(gImgs))];
+    if (out.length) return out;
+    return singleColour ? [...new Set((s.imgs || []).map((im) => im.u).filter(Boolean))] : [];
+  };
   const ph = (title, colour) => {
     const t = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#f2f0eb"/><text x="500" y="470" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#1f2a44">${t(title)}</text><text x="500" y="520" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#6e6e6e">${t(colour)} · Photo coming soon</text></svg>`;
@@ -865,9 +880,12 @@
       const stock = {}; const vid = {};
       for (const v of vs) { const size = si > -1 ? (SIZE_NORM[v.o[si]] || v.o[si]) : 'One size'; stock[size] = !!v.a; vid[size] = v.id; VARIANTS[v.id] = { id: h + '--' + slug(col), colour: col, size }; }
       const sizes = Object.keys(vid);
+      const shopImgs = shopColourImgs(s, vs, col, colourNames.length === 1);
+      const front = o.front || shopImgs[0] || ph(s.title, col);
+      const back = o.back || shopImgs[1] || shopImgs[0] || ph(s.title, col);
       PRODUCTS.push({
         id: h + '--' + slug(col), handle: h, name: s.title.replace(/\s+/g, ' ').trim(), cat, cats,
-        colours: [{ name: col, front: o.front || ph(s.title, col), back: o.back || ph(s.title, col) }],
+        colours: [{ name: col, front, back }],
         price: s.price / 100, sizes, stock: { [col]: stock }, vid: { [col]: vid },
         desc: o.desc || s.desc || '', fabric: o.fabric,
         fit: o.fit || (sizes.some((z) => /\dY$/.test(z)) ? 'Kids' : /ladies/i.test(s.title) ? "Ladies'" : undefined),
